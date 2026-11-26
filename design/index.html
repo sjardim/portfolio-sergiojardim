@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <!-- Apply a saved theme before first paint (no flash). -->
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <title>Sergio Jardim — Designer &amp; Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Prototype only: Tailwind's in-browser compiler. In Laravel, move the block below into resources/css/app.css (see app.css). -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      /* Constants — the same in both modes */
+      --color-ink: #0E0E0E;      /* text on yellow; drawings inside pictures */
+      --color-sky: #DCE3EA;      /* photo placeholders only */
+      --color-moss: #2E3A33;
+
+      /* Semantic — light values here, dark values in @layer base below */
+      --color-line: #0E0E0E;     /* the bars: page background showing through gap-2 */
+      --color-canvas: #FFFFFF;   /* cells */
+      --color-panel: #EDEDED;    /* quiet cells */
+      --color-fg: #0E0E0E;       /* text on canvas */
+      --color-muted: #4A4A4A;    /* secondary text */
+      --color-red: #D9261C;      /* fills */
+      --color-blue: #1D4AA0;
+      --color-yellow: #F4C20D;
+      --color-red-fg: #D9261C;   /* accent TEXT on canvas (lighter in dark mode for contrast) */
+      --color-blue-fg: #1D4AA0;
+
+      --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+      /* ── Type curves ─────────────────────────────────────────────
+         One formula each, resolved per element against its own font size,
+         so fixed AND fluid clamp() sizes follow the curve at every width.
+
+         Line height  = min(body curve, heading curve)
+           body:    2em − 8px            12→16 · 14→20 · 16→24 · 18→28
+           heading: 1em + (48px − 1em)/3 24→32 · 32→37 · 40→43 · ≥48 → 1.0
+         Tracking     = min(display curve, small-text bump)
+           display: 0.96px − 0.05em      24 −.01 · 32 −.02 · 40 −.025 · 48 −.03 · 64 −.035 · 96 −.04
+           small:   (14px − 1em) × 0.12  12 +.02 · 14–18 → 0                                   */
+      --leading-fluid: min(calc(2em - 0.5rem), max(1em, calc(1em + (3rem - 1em) / 3)));
+      --tracking-fluid: min(calc(0.06rem - 0.05em), max(0rem, calc((0.875rem - 1em) * 0.12)));
+
+      /* Fixed scale (sizes from the chart) — leading/tracking come from the curves. */
+      --text-xs: 0.75rem;   --text-xs--line-height: var(--leading-fluid);   --text-xs--letter-spacing: var(--tracking-fluid);
+      --text-sm: 0.875rem;  --text-sm--line-height: var(--leading-fluid);   --text-sm--letter-spacing: var(--tracking-fluid);
+      --text-base: 1rem;    --text-base--line-height: var(--leading-fluid); --text-base--letter-spacing: var(--tracking-fluid);
+      --text-lg: 1.125rem;  --text-lg--line-height: var(--leading-fluid);   --text-lg--letter-spacing: var(--tracking-fluid);
+      --text-xl: 1.25rem;   --text-xl--line-height: var(--leading-fluid);   --text-xl--letter-spacing: var(--tracking-fluid);
+      --text-2xl: 1.5rem;   --text-2xl--line-height: var(--leading-fluid);  --text-2xl--letter-spacing: var(--tracking-fluid);
+      --text-3xl: 2rem;     --text-3xl--line-height: var(--leading-fluid);  --text-3xl--letter-spacing: var(--tracking-fluid);
+      --text-4xl: 2.5rem;   --text-4xl--line-height: var(--leading-fluid);  --text-4xl--letter-spacing: var(--tracking-fluid);
+      --text-5xl: 3rem;     --text-5xl--line-height: var(--leading-fluid);  --text-5xl--letter-spacing: var(--tracking-fluid);
+      --text-6xl: 4rem;     --text-6xl--line-height: var(--leading-fluid);  --text-6xl--letter-spacing: var(--tracking-fluid);
+
+      /* Fluid roles */
+      --text-h3: clamp(1.375rem, 2.25vw, 2rem);                --text-h3--line-height: var(--leading-fluid);      --text-h3--letter-spacing: var(--tracking-fluid);
+      --text-h2: clamp(3.25rem, 6.1vw, 5.5rem);                --text-h2--line-height: var(--leading-fluid);      --text-h2--letter-spacing: var(--tracking-fluid);
+      --text-article: clamp(2.5rem, 6.7vw, 6rem);              --text-article--line-height: var(--leading-fluid); --text-article--letter-spacing: var(--tracking-fluid);
+      --text-title: clamp(4rem, 10.6vw, 9.5rem);               --text-title--line-height: var(--leading-fluid);   --text-title--letter-spacing: var(--tracking-fluid);
+      --text-hero: clamp(4.75rem, 13.6vw, 12.25rem);           --text-hero--line-height: var(--leading-fluid);    --text-hero--letter-spacing: var(--tracking-fluid);
+      --text-lead: 1.25rem;                                    --text-lead--line-height: var(--leading-fluid);    --text-lead--letter-spacing: var(--tracking-fluid);
+    }
+
+    /* Mono uppercase labels: deliberate exception to the curve — all-caps needs open tracking. */
+    @utility eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    @utility eyebrow-quiet {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+    @utility card-title {
+      font-size: var(--text-h3);
+      font-weight: 900;
+    }
+    @utility card-text {
+      font-size: clamp(0.875rem, 1.2vw, 1.0625rem);
+      color: var(--color-muted);
+    }
+
+    /* Pictures don't invert: a photo or screenshot looks the same in dark mode.
+       Placeholders opt out of dark tokens with this scope. */
+    @utility keep-light {
+      color-scheme: light;
+      --color-canvas: #FFFFFF;
+      --color-panel: #EDEDED;
+      --color-fg: #0E0E0E;
+      --color-muted: #4A4A4A;
+      --color-blue: #1D4AA0;
+      --color-yellow: #F4C20D;
+      --color-red-fg: #D9261C;
+      --color-blue-fg: #1D4AA0;
+      color: var(--color-fg);
+    }
+
+    @layer base {
+      /* Every element resolves the curves against its OWN font size.
+         (Set on *, not inherited: an inherited computed length would carry the parent's size.) */
+      *, ::before, ::after {
+        line-height: var(--leading-fluid);
+        letter-spacing: var(--tracking-fluid);
+      }
+      body { @apply bg-line font-display text-fg antialiased; }
+
+      /* Dark mode: follows the system unless the visitor chose (data-theme on <html>). */
+      :root { color-scheme: light; }
+      :root[data-theme="dark"] {
+          color-scheme: dark;
+          --color-line: #000000;
+          --color-canvas: #1A1A1A;
+          --color-panel: #262626;
+          --color-fg: #EDEDED;
+          --color-muted: #A3A3A3;
+          --color-red: #D9261C;
+          --color-blue: #2557B8;
+          --color-yellow: #E9B80C;
+          --color-red-fg: #FF6B5E;
+          --color-blue-fg: #8FB1FF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+          --color-line: #000000;
+          --color-canvas: #1A1A1A;
+          --color-panel: #262626;
+          --color-fg: #EDEDED;
+          --color-muted: #A3A3A3;
+          --color-red: #D9261C;
+          --color-blue: #2557B8;
+          --color-yellow: #E9B80C;
+          --color-red-fg: #FF6B5E;
+          --color-blue-fg: #8FB1FF;
+        }
+      }
+      /* Pictures stay light, but dim slightly in dark mode so they don't glare. */
+      :root[data-theme="dark"] .keep-light { filter: brightness(0.88); }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .keep-light { filter: brightness(0.88); }
+      }
+      :focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 2px; }
+      a { text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    }
+
+    /* Article text (journal + case studies). Leading/tracking come from the curves. */
+    @layer components {
+      .prose-sj > * { max-width: 40rem; }
+      .prose-sj > * + * { margin-top: 1.5rem; }
+      .prose-sj p { font-size: 1.0625rem; }
+      .prose-sj p.lead { font-size: 1.25rem; }
+      .prose-sj code { font-family: var(--font-mono); font-size: 0.9em; }
+      @media (min-width: 64rem) { .prose-sj p { font-size: 1.125rem; } }
+    }
+  </style>
+</head>
+<body class="p-2" id="top">
+<!--
+  The Mondrian rule: the page is ONE grid on a bg-ink body.
+  Every black bar is gap-2 (8px) showing through. No borders, no dividers.
+  Every track must hold a visible cell — an empty track doubles its bar.
+-->
+<div class="grid grid-cols-4 gap-2 lg:grid-cols-12">
+
+  <!-- ================= NAV ================= -->
+  <header class="col-span-full grid grid-cols-subgrid gap-2">
+    <a href="index.html" class="col-span-3 flex items-center gap-3 bg-canvas px-4 py-4 lg:gap-3 lg:py-7 lg:px-5 xl:gap-3.5 xl:px-8">
+      <span class="keep-light grid size-7 shrink-0 grid-cols-[13px_1fr] grid-rows-2 gap-[3px] bg-ink p-[3px]" aria-hidden="true">
+        <span class="row-span-2 bg-red"></span><span class="bg-canvas"></span><span class="bg-blue"></span>
+      </span>
+      <span class="text-[1.1875rem] font-black whitespace-nowrap xl:text-[1.375rem]">Sergio Jardim</span>
+    </a>
+
+    <nav class="hidden items-center justify-between bg-canvas lg:col-span-7 lg:flex lg:px-6 xl:px-8" aria-label="Primary">
+      <ul class="flex items-center lg:gap-6 xl:gap-10">
+        <li><a class="eyebrow hover:underline" href="#work">Work</a></li>
+        <li><a class="eyebrow hover:underline" href="#journal">Journal</a></li>
+        <li><a class="eyebrow hover:underline" href="#about">About</a></li>
+        <li><a class="eyebrow hover:underline" href="#contact">Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-6 xl:gap-8">
+        <button type="button" class="eyebrow-quiet whitespace-nowrap hover:underline" data-theme-toggle><span data-theme-label>Dark</span><span class="hidden xl:inline"> mode</span></button>
+        <a class="eyebrow-quiet hover:underline" href="#" hreflang="pt">PT / EN</a>
+      </div>
+    </nav>
+
+    <p class="eyebrow hidden items-center gap-2.5 bg-yellow whitespace-nowrap lg:col-span-2 lg:flex lg:px-4 xl:px-6 text-ink">
+      <span class="size-2.5 bg-ink" aria-hidden="true"></span>Available<span class="hidden xl:inline">&#160;· Q1</span>
+    </p>
+
+    <button id="menu-btn" type="button" class="col-span-1 flex flex-col items-center justify-center gap-1.5 bg-yellow lg:hidden text-ink" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="sr-only">Menu</span>
+      <span class="h-1 w-7 bg-ink" aria-hidden="true"></span>
+      <span class="h-1 w-7 bg-ink" aria-hidden="true"></span>
+      <span class="h-1 w-[18px] bg-ink" aria-hidden="true"></span>
+    </button>
+
+    <nav id="mobile-menu" class="col-span-full hidden grid-cols-subgrid gap-2 lg:hidden" aria-label="Mobile">
+      <a class="eyebrow col-span-4 bg-canvas px-5 py-4" href="#work">Work</a>
+      <a class="eyebrow col-span-4 bg-canvas px-5 py-4" href="#journal">Journal</a>
+      <a class="eyebrow col-span-4 bg-canvas px-5 py-4" href="#about">About</a>
+      <a class="eyebrow col-span-4 bg-canvas px-5 py-4" href="#contact">Contact</a>
+      <button type="button" class="eyebrow-quiet col-span-4 bg-canvas px-5 py-4 text-left" data-theme-toggle><span data-theme-label>Dark</span> mode</button>
+      <a class="eyebrow-quiet col-span-2 bg-canvas px-5 py-4" href="#" hreflang="pt">PT / EN</a>
+      <p class="eyebrow col-span-2 bg-yellow px-5 py-4 text-ink">Available · Q1</p>
+    </nav>
+  </header>
+
+  <main class="col-span-full grid grid-cols-subgrid gap-2">
+
+    <!-- ================= HERO =================
+         md: h1 spans 8 cols × 2 rows; right side is a nested subgrid. -->
+    <section id="about" class="col-span-full grid grid-cols-subgrid gap-2 lg:grid-rows-[1fr_auto]" aria-labelledby="hero-title">
+      <div class="col-span-4 flex flex-col justify-between gap-14 bg-canvas px-5 pt-6 pb-7 lg:col-span-8 lg:row-span-2 lg:aspect-[3/2] lg:px-12 lg:pt-10 lg:pb-12">
+        <p class="eyebrow">Designer &amp; Developer — <span class="lg:hidden">PT</span><span class="hidden lg:inline">Setúbal, Portugal</span></p>
+        <h1 id="hero-title" class="text-hero font-black">Sergio<br>Jardim<span class="text-red">.</span></h1>
+      </div>
+
+      <div class="hidden bg-red lg:col-span-4 lg:block" aria-hidden="true"></div>
+
+      <div class="col-span-4 grid grid-cols-subgrid gap-2">
+        <div class="col-span-1 grid grid-rows-[2fr_1fr] gap-2 lg:grid-rows-[1fr_auto]" aria-hidden="true">
+          <div class="bg-blue"></div>
+          <div class="bg-red lg:aspect-[2/1] lg:bg-canvas"></div>
+        </div>
+        <div class="col-span-3 flex flex-col justify-between gap-5 bg-canvas p-5 lg:p-7">
+          <p class="text-[1.0625rem] lg:text-xl">I build systems that are as considered on the screen as they are in the code — Laravel back-ends, Livewire interfaces, and the brands they carry.</p>
+          <a href="#work" class="eyebrow text-blue-fg hover:underline">Selected work ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WORK HEADER ================= -->
+    <section id="work" class="col-span-full grid grid-cols-subgrid gap-2" aria-labelledby="work-title">
+      <div class="hidden flex-col justify-between bg-canvas p-8 lg:col-span-3 lg:flex">
+        <p class="eyebrow text-red-fg">01 / Work</p>
+        <p class="eyebrow-quiet">2019 — 2026</p>
+      </div>
+      <div class="col-span-4 flex flex-col gap-4 bg-canvas px-5 pt-7 pb-6 lg:col-span-9 lg:flex-row lg:items-end lg:justify-between lg:px-12 lg:py-8">
+        <div class="flex justify-between lg:hidden">
+          <p class="eyebrow text-red-fg">01 / Work</p>
+          <p class="eyebrow-quiet">2019 — 2026</p>
+        </div>
+        <h2 id="work-title" class="text-h2 font-black">Selected work</h2>
+        <p class="hidden w-[300px] text-lg text-muted lg:block">Products, platforms and identities — designed and built end to end.</p>
+      </div>
+    </section>
+
+    <!-- ================= WORK GRID =================
+         One parent grid with explicit md row tracks.
+         Every card is row-span-2 + grid-rows-subgrid → image row + caption row,
+         so captions share a line across each row of cards. -->
+    <section class="col-span-full grid grid-cols-subgrid gap-2" aria-label="Projects">
+
+      <!-- Lynx CMS -->
+      <article class="relative col-span-4 row-span-2 grid grid-cols-1 grid-rows-subgrid gap-2 lg:col-span-7">
+        <div class="keep-light flex aspect-video bg-blue pt-8 pl-9 lg:pt-14 lg:pl-18" aria-hidden="true">
+          <div class="flex flex-1 flex-col border-t-[6px] border-l-[6px] border-ink bg-canvas lg:border-t-8 lg:border-l-8">
+            <div class="flex h-7 shrink-0 items-center gap-1.5 border-b-[6px] border-ink px-3 lg:h-10 lg:gap-2 lg:border-b-8 lg:px-5">
+              <span class="size-2 bg-red lg:size-2.5"></span><span class="size-2 bg-yellow lg:size-2.5 text-ink"></span><span class="size-2 bg-ink lg:size-2.5"></span>
+              <span class="hidden pl-3 font-mono text-xs tracking-[0.08em] text-muted lg:inline">lynxcms.org</span>
+            </div>
+            <div class="flex flex-1 flex-col justify-center gap-3.5 px-5 lg:px-12">
+              <p class="text-[clamp(1.75rem,3.9vw,3.5rem)] font-black">One content model.<br>Every language.</p>
+              <div class="hidden gap-2.5 lg:flex"><span class="h-3 w-30 bg-panel"></span><span class="h-3 w-50 bg-panel"></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col gap-1 bg-canvas p-5 lg:flex-row lg:items-center lg:justify-between lg:px-8 lg:py-7">
+          <div class="flex flex-col gap-1.5">
+            <h3 class="card-title"><a href="#" class="after:absolute after:inset-0 hover:underline">Lynx CMS</a></h3>
+            <p class="card-text">Open-source multilingual CMS for Laravel</p>
+          </div>
+          <p class="eyebrow hidden lg:block">Product · Code · 2026</p>
+        </div>
+      </article>
+
+      <!-- Shortlink -->
+      <article class="relative col-span-2 row-span-2 grid grid-cols-1 grid-rows-subgrid gap-2 lg:col-span-5">
+        <div class="keep-light flex aspect-square items-center justify-center bg-yellow lg:aspect-auto text-ink" aria-hidden="true">
+          <div class="grid size-24 grid-cols-5 grid-rows-5 gap-1 border-[5px] border-ink bg-canvas p-2 lg:size-58 lg:gap-2 lg:border-8 lg:p-5">
+            <span class="bg-ink"></span><span class="bg-ink"></span><span></span><span class="bg-ink"></span><span class="bg-ink"></span>
+            <span class="bg-ink"></span><span class="bg-ink"></span><span class="bg-ink"></span><span class="bg-ink"></span><span class="bg-ink"></span>
+            <span></span><span class="col-span-3 bg-red"></span><span></span>
+            <span class="bg-ink"></span><span class="bg-ink"></span><span></span><span></span><span class="bg-ink"></span>
+            <span class="bg-ink"></span><span class="bg-ink"></span><span></span><span class="bg-blue"></span><span class="bg-ink"></span>
+          </div>
+        </div>
+        <div class="flex flex-col gap-1 bg-canvas p-4 lg:flex-row lg:items-center lg:justify-between lg:px-8 lg:py-7">
+          <div class="flex flex-col gap-1.5">
+            <h3 class="card-title"><a href="#" class="after:absolute after:inset-0 hover:underline">Shortlink</a></h3>
+            <p class="card-text">B2B SaaS for QR codes &amp; short links</p>
+          </div>
+          <p class="eyebrow hidden lg:block">SaaS · 2026</p>
+        </div>
+      </article>
+
+      <!-- Lumen Studio -->
+      <article class="relative col-span-2 row-span-2 grid grid-cols-1 grid-rows-subgrid gap-2 lg:col-span-4">
+        <div class="keep-light flex aspect-square items-center justify-center bg-panel lg:aspect-auto" aria-hidden="true">
+          <div class="relative flex h-[76px] w-[110px] items-center justify-center lg:h-[150px] lg:w-[220px]">
+            <span class="absolute top-0 left-0 size-[22px] border-t-[5px] border-l-[5px] border-ink lg:size-10 lg:border-t-8 lg:border-l-8"></span>
+            <span class="absolute top-0 right-0 size-[22px] border-t-[5px] border-r-[5px] border-ink lg:size-10 lg:border-t-8 lg:border-r-8"></span>
+            <span class="absolute bottom-0 left-0 size-[22px] border-b-[5px] border-l-[5px] border-ink lg:size-10 lg:border-b-8 lg:border-l-8"></span>
+            <span class="absolute right-0 bottom-0 size-[22px] border-r-[5px] border-b-[5px] border-ink lg:size-10 lg:border-r-8 lg:border-b-8"></span>
+            <span class="size-7 rounded-full bg-red lg:size-14"></span>
+          </div>
+        </div>
+        <div class="flex flex-col gap-1.5 bg-canvas p-4 lg:px-8 lg:py-7">
+          <h3 class="card-title"><a href="project-lumen-studio.html" class="after:absolute after:inset-0 hover:underline">Lumen Studio</a></h3>
+          <p class="card-text">Multilingual site for a video &amp; photo studio</p>
+        </div>
+      </article>
+
+      <!-- Lex Rural -->
+      <article class="relative col-span-4 row-span-2 grid grid-cols-1 grid-rows-subgrid gap-2 lg:col-span-5">
+        <div class="keep-light flex aspect-[16/10] flex-col justify-center gap-4 bg-canvas px-5 lg:px-12" aria-hidden="true">
+          <div class="flex border-[6px] border-ink lg:border-8">
+            <span class="min-w-0 flex-1 truncate px-4 py-3 lg:py-4 text-[0.9375rem] lg:px-5 lg:text-lg">Can I build on rural land in Castelo Branco?</span>
+            <span class="w-12 shrink-0 bg-blue lg:w-14"></span>
+          </div>
+          <p class="flex items-center gap-3 font-mono text-xs tracking-[0.04em] text-muted lg:text-[0.8125rem]"><span class="h-10 w-2 shrink-0 bg-red"></span>Art. 65.º CRP — Housing &amp; urbanism · 0.92</p>
+          <p class="flex items-center gap-3 font-mono text-xs tracking-[0.04em] text-muted lg:text-[0.8125rem]"><span class="h-10 w-2 shrink-0 bg-panel"></span>DL 555/99 — Urban building regime · 0.87</p>
+        </div>
+        <div class="flex flex-col gap-1.5 bg-canvas p-5 lg:px-8 lg:py-7">
+          <h3 class="card-title"><a href="#" class="after:absolute after:inset-0 hover:underline">Lex Rural</a></h3>
+          <p class="card-text">Vector search over Portuguese housing law</p>
+        </div>
+      </article>
+
+      <!-- All projects: mobile = one row (text + arrow); md = composition + ink link, row-span-2 subgrid.
+           The composition is hidden on mobile, so the card is NOT row-span-2 there (an empty track would double a bar). -->
+      <a href="#" class="group col-span-4 grid grid-cols-subgrid gap-2 lg:col-span-3 lg:row-span-2 lg:grid-cols-1 lg:grid-rows-subgrid">
+        <div class="hidden grid-cols-3 grid-rows-[auto_1fr] gap-2 lg:grid" aria-hidden="true">
+          <div class="col-span-2 row-span-2 bg-canvas"></div>
+          <div class="aspect-square bg-blue"></div>
+          <div class="bg-canvas"></div>
+        </div>
+        <div class="col-span-3 flex items-center justify-between bg-canvas px-5 py-5 lg:col-span-1 lg:flex-col lg:items-start lg:justify-start lg:gap-1.5 lg:bg-ink lg:px-8 lg:py-7">
+          <span class="text-[1.375rem] font-black group-hover:underline lg:card-title lg:text-white">All projects<span class="hidden lg:inline"> →</span></span>
+          <span class="eyebrow-quiet lg:text-yellow">24<span class="hidden lg:inline"> case studies</span></span>
+        </div>
+        <div class="col-span-1 flex items-center justify-center bg-blue text-[1.75rem] font-black text-white lg:hidden" aria-hidden="true">→</div>
+      </a>
+    </section>
+
+    <!-- ================= JOURNAL ================= -->
+    <section id="journal" class="col-span-full grid grid-cols-subgrid gap-2" aria-labelledby="journal-title">
+      <div class="col-span-3 flex flex-col justify-end bg-canvas px-5 pt-7 pb-6 lg:col-span-9 lg:flex-row lg:items-end lg:justify-between lg:px-12 lg:py-8">
+        <h2 id="journal-title" class="text-h2 font-black">Journal</h2>
+        <p class="hidden w-[340px] text-lg text-muted lg:block">Notes on Laravel, interface design and the craft between them.</p>
+      </div>
+      <div class="col-span-1 flex flex-col justify-between bg-red px-3 py-4 text-white lg:col-span-3 lg:p-8">
+        <p class="eyebrow"><span class="lg:hidden">02</span><span class="hidden lg:inline">02 / Journal</span></p>
+        <a class="eyebrow hidden hover:underline lg:block" href="#">RSS →</a>
+      </div>
+
+      <!-- Each <li> is grid-cols-subgrid: date / title / tag / read time share lanes. -->
+      <ol class="col-span-full grid grid-cols-subgrid gap-2">
+        <li class="relative col-span-full grid grid-cols-subgrid gap-2">
+          <div class="col-span-4 flex items-center justify-between bg-canvas px-5 py-3.5 lg:col-span-2 lg:flex-col lg:items-start lg:px-8 lg:py-7">
+            <time class="eyebrow" datetime="2026-11-18">18 Nov 2026</time>
+            <span class="eyebrow-quiet">No. 031</span>
+          </div>
+          <div class="col-span-4 flex flex-col justify-center gap-1.5 bg-canvas p-5 lg:col-span-7 lg:gap-2 lg:px-10 lg:py-7">
+            <h3 class="card-title"><a href="journal-article.html" class="after:absolute after:inset-0 hover:underline">Subgrid is the layout primitive I waited a decade for</a></h3>
+            <p class="card-text">How grid-rows-subgrid keeps card captions aligned without a single magic number.</p>
+          </div>
+          <div class="col-span-3 flex items-center bg-canvas px-5 py-4 lg:col-span-2 lg:px-8"><p class="eyebrow text-blue-fg">CSS · Tailwind</p></div>
+          <div class="col-span-1 flex items-center justify-center gap-1 bg-yellow lg:flex-col text-ink"><span class="text-xl font-black lg:text-[1.75rem]">7</span><span class="font-mono text-xs tracking-[0.12em] uppercase">min</span></div>
+        </li>
+        <li class="relative col-span-full grid grid-cols-subgrid gap-2">
+          <div class="col-span-4 flex items-center justify-between bg-canvas px-5 py-3.5 lg:col-span-2 lg:flex-col lg:items-start lg:px-8 lg:py-7">
+            <time class="eyebrow" datetime="2026-11-02">02 Nov 2026</time>
+            <span class="eyebrow-quiet">No. 030</span>
+          </div>
+          <div class="col-span-4 flex flex-col justify-center gap-1.5 bg-canvas p-5 lg:col-span-7 lg:gap-2 lg:px-10 lg:py-7">
+            <h3 class="card-title"><a href="#" class="after:absolute after:inset-0 hover:underline">Modelling content like ProcessWire, in Laravel</a></h3>
+            <p class="card-text">An EAV schema that stays fast, typed and pleasant to query from Eloquent.</p>
+          </div>
+          <div class="col-span-3 flex items-center bg-canvas px-5 py-4 lg:col-span-2 lg:px-8"><p class="eyebrow text-blue-fg">Laravel · Data</p></div>
+          <div class="col-span-1 flex items-center justify-center gap-1 bg-blue text-white lg:flex-col"><span class="text-xl font-black lg:text-[1.75rem]">12</span><span class="font-mono text-xs tracking-[0.12em] uppercase">min</span></div>
+        </li>
+        <li class="relative col-span-full grid grid-cols-subgrid gap-2">
+          <div class="col-span-4 flex items-center justify-between bg-canvas px-5 py-3.5 lg:col-span-2 lg:flex-col lg:items-start lg:px-8 lg:py-7">
+            <time class="eyebrow" datetime="2026-10-14">14 Oct 2026</time>
+            <span class="eyebrow-quiet">No. 029</span>
+          </div>
+          <div class="col-span-4 flex flex-col justify-center gap-1.5 bg-canvas p-5 lg:col-span-7 lg:gap-2 lg:px-10 lg:py-7">
+            <h3 class="card-title"><a href="#" class="after:absolute after:inset-0 hover:underline">Designing a trilingual site for people, not translators</a></h3>
+            <p class="card-text">Notes from volunteering on websites for animal-welfare associations.</p>
+          </div>
+          <div class="col-span-3 flex items-center bg-canvas px-5 py-4 lg:col-span-2 lg:px-8"><p class="eyebrow text-blue-fg">Design · i18n</p></div>
+          <div class="col-span-1 flex items-center justify-center gap-1 bg-canvas lg:flex-col"><span class="text-xl font-black lg:text-[1.75rem]">5</span><span class="font-mono text-xs tracking-[0.12em] uppercase">min</span></div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="col-span-full grid grid-cols-subgrid gap-2" aria-labelledby="contact-title">
+      <div class="hidden grid-rows-[1fr_auto] gap-2 lg:col-span-4 lg:grid lg:grid-cols-subgrid" aria-hidden="true">
+        <div class="bg-canvas"></div><div class="col-span-3 bg-blue"></div>
+        <div class="col-span-2 bg-canvas"></div><div class="aspect-square bg-yellow text-ink"></div><div class="bg-canvas"></div>
+      </div>
+      <div class="col-span-4 flex flex-col justify-between gap-6 bg-canvas px-5 py-7 lg:col-span-8 lg:px-12 lg:pt-10 lg:pb-12">
+        <p class="eyebrow text-red-fg">03 / Contact</p>
+        <div class="flex flex-col gap-6 lg:gap-7">
+          <h2 id="contact-title" class="text-[clamp(3rem,6.7vw,6rem)] font-black">Let’s build something exact.</h2>
+          <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <a href="mailto:hello@sergiojardim.pt" class="text-[1.1875rem] font-medium text-blue-fg underline lg:text-2xl">hello@sergiojardim.pt</a>
+            <ul class="flex gap-6 lg:gap-8">
+              <li><a class="eyebrow hover:underline" href="#">GitHub</a></li>
+              <li><a class="eyebrow hover:underline" href="#">LinkedIn</a></li>
+              <li><a class="eyebrow hover:underline" href="#">Dribbble</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="col-span-full grid grid-cols-subgrid gap-2">
+    <div class="col-span-1 bg-yellow lg:hidden text-ink" aria-hidden="true"></div>
+    <p class="eyebrow-quiet col-span-3 flex items-center bg-canvas px-5 py-4 lg:col-span-4 lg:px-8 lg:py-5">© 2026 Sergio Jardim</p>
+    <div class="hidden items-center justify-between bg-canvas px-12 lg:col-span-8 lg:flex">
+      <p class="eyebrow-quiet">Built with Laravel · Tailwind CSS grid &amp; subgrid</p>
+      <a href="#top" class="eyebrow-quiet hover:underline">Back to top ↑</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  const btn = document.getElementById('menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    menu.classList.toggle('hidden', open);
+    menu.classList.toggle('grid', !open);
+  });
+
+  // Theme: follows the system until the visitor chooses; the choice is remembered.
+  const root = document.documentElement;
+  const darkQuery = matchMedia('(prefers-color-scheme: dark)');
+  const isDark = () => (root.dataset.theme || (darkQuery.matches ? 'dark' : 'light')) === 'dark';
+  const syncToggles = () => document.querySelectorAll('[data-theme-label]').forEach((l) => {
+    l.textContent = isDark() ? 'Light' : 'Dark';
+  });
+  document.querySelectorAll('[data-theme-toggle]').forEach((b) => b.addEventListener('click', () => {
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    syncToggles();
+  }));
+  darkQuery.addEventListener('change', syncToggles);
+  syncToggles();
+</script>
+</body>
+</html>

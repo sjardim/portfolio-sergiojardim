@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <!-- Apply a saved theme before first paint (no flash). -->
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Prototype only: Tailwind's in-browser compiler. In Laravel, move the block below into resources/css/app.css (see app.css). -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      /* Constants — the same in both modes */
+      --color-ink: #0E0E0E;      /* text on yellow; drawings inside pictures */
+      --color-sky: #DCE3EA;      /* photo placeholders only */
+      --color-moss: #2E3A33;
+
+      /* Semantic — light values here, dark values in @layer base below */
+      --color-line: #0E0E0E;     /* the bars: page background showing through gap-2 */
+      --color-canvas: #FFFFFF;   /* cells */
+      --color-panel: #EDEDED;    /* quiet cells */
+      --color-fg: #0E0E0E;       /* text on canvas */
+      --color-muted: #4A4A4A;    /* secondary text */
+      --color-red: #D9261C;      /* fills */
+      --color-blue: #1D4AA0;
+      --color-yellow: #F4C20D;
+      --color-red-fg: #D9261C;   /* accent TEXT on canvas (lighter in dark mode for contrast) */
+      --color-blue-fg: #1D4AA0;
+
+      --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+      /* ── Type curves ─────────────────────────────────────────────
+         One formula each, resolved per element against its own font size,
+         so fixed AND fluid clamp() sizes follow the curve at every width.
+
+         Line height  = min(body curve, heading curve)
+           body:    2em − 8px            12→16 · 14→20 · 16→24 · 18→28
+           heading: 1em + (48px − 1em)/3 24→32 · 32→37 · 40→43 · ≥48 → 1.0
+         Tracking     = min(display curve, small-text bump)
+           display: 0.96px − 0.05em      24 −.01 · 32 −.02 · 40 −.025 · 48 −.03 · 64 −.035 · 96 −.04
+           small:   (14px − 1em) × 0.12  12 +.02 · 14–18 → 0                                   */
+      --leading-fluid: min(calc(2em - 0.5rem), max(1em, calc(1em + (3rem - 1em) / 3)));
+      --tracking-fluid: min(calc(0.06rem - 0.05em), max(0rem, calc((0.875rem - 1em) * 0.12)));
+
+      /* Fixed scale (sizes from the chart) — leading/tracking come from the curves. */
+      --text-xs: 0.75rem;   --text-xs--line-height: var(--leading-fluid);   --text-xs--letter-spacing: var(--tracking-fluid);
+      --text-sm: 0.875rem;  --text-sm--line-height: var(--leading-fluid);   --text-sm--letter-spacing: var(--tracking-fluid);
+      --text-base: 1rem;    --text-base--line-height: var(--leading-fluid); --text-base--letter-spacing: var(--tracking-fluid);
+      --text-lg: 1.125rem;  --text-lg--line-height: var(--leading-fluid);   --text-lg--letter-spacing: var(--tracking-fluid);
+      --text-xl: 1.25rem;   --text-xl--line-height: var(--leading-fluid);   --text-xl--letter-spacing: var(--tracking-fluid);
+      --text-2xl: 1.5rem;   --text-2xl--line-height: var(--leading-fluid);  --text-2xl--letter-spacing: var(--tracking-fluid);
+      --text-3xl: 2rem;     --text-3xl--line-height: var(--leading-fluid);  --text-3xl--letter-spacing: var(--tracking-fluid);
+      --text-4xl: 2.5rem;   --text-4xl--line-height: var(--leading-fluid);  --text-4xl--letter-spacing: var(--tracking-fluid);
+      --text-5xl: 3rem;     --text-5xl--line-height: var(--leading-fluid);  --text-5xl--letter-spacing: var(--tracking-fluid);
+      --text-6xl: 4rem;     --text-6xl--line-height: var(--leading-fluid);  --text-6xl--letter-spacing: var(--tracking-fluid);
+
+      /* Fluid roles */
+      --text-h3: clamp(1.375rem, 2.25vw, 2rem);                --text-h3--line-height: var(--leading-fluid);      --text-h3--letter-spacing: var(--tracking-fluid);
+      --text-h2: clamp(3.25rem, 6.1vw, 5.5rem);                --text-h2--line-height: var(--leading-fluid);      --text-h2--letter-spacing: var(--tracking-fluid);
+      --text-article: clamp(2.5rem, 6.7vw, 6rem);              --text-article--line-height: var(--leading-fluid); --text-article--letter-spacing: var(--tracking-fluid);
+      --text-title: clamp(4rem, 10.6vw, 9.5rem);               --text-title--line-height: var(--leading-fluid);   --text-title--letter-spacing: var(--tracking-fluid);
+      --text-hero: clamp(4.75rem, 13.6vw, 12.25rem);           --text-hero--line-height: var(--leading-fluid);    --text-hero--letter-spacing: var(--tracking-fluid);
+      --text-lead: 1.25rem;                                    --text-lead--line-height: var(--leading-fluid);    --text-lead--letter-spacing: var(--tracking-fluid);
+    }
+
+    /* Mono uppercase labels: deliberate exception to the curve — all-caps needs open tracking. */
+    @utility eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    @utility eyebrow-quiet {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+    @utility card-title {
+      font-size: var(--text-h3);
+      font-weight: 900;
+    }
+    @utility card-text {
+      font-size: clamp(0.875rem, 1.2vw, 1.0625rem);
+      color: var(--color-muted);
+    }
+
+    /* Pictures don't invert: a photo or screenshot looks the same in dark mode.
+       Placeholders opt out of dark tokens with this scope. */
+    @utility keep-light {
+      color-scheme: light;
+      --color-canvas: #FFFFFF;
+      --color-panel: #EDEDED;
+      --color-fg: #0E0E0E;
+      --color-muted: #4A4A4A;
+      --color-blue: #1D4AA0;
+      --color-yellow: #F4C20D;
+      --color-red-fg: #D9261C;
+      --color-blue-fg: #1D4AA0;
+      color: var(--color-fg);
+    }
+
+    @layer base {
+      /* Every element resolves the curves against its OWN font size.
+         (Set on *, not inherited: an inherited computed length would carry the parent's size.) */
+      *, ::before, ::after {
+        line-height: var(--leading-fluid);
+        letter-spacing: var(--tracking-fluid);
+      }
+      body { @apply bg-line font-display text-fg antialiased; }
+
+      /* Dark mode: follows the system unless the visitor chose (data-theme on <html>). */
+      :root { color-scheme: light; }
+      :root[data-theme="dark"] {
+          color-scheme: dark;
+          --color-line: #000000;
+          --color-canvas: #1A1A1A;
+          --color-panel: #262626;
+          --color-fg: #EDEDED;
+          --color-muted: #A3A3A3;
+          --color-red: #D9261C;
+          --color-blue: #2557B8;
+          --color-yellow: #E9B80C;
+          --color-red-fg: #FF6B5E;
+          --color-blue-fg: #8FB1FF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+          --color-line: #000000;
+          --color-canvas: #1A1A1A;
+          --color-panel: #262626;
+          --color-fg: #EDEDED;
+          --color-muted: #A3A3A3;
+          --color-red: #D9261C;
+          --color-blue: #2557B8;
+          --color-yellow: #E9B80C;
+          --color-red-fg: #FF6B5E;
+          --color-blue-fg: #8FB1FF;
+        }
+      }
+      /* Pictures stay light, but dim slightly in dark mode so they don't glare. */
+      :root[data-theme="dark"] .keep-light { filter: brightness(0.88); }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .keep-light { filter: brightness(0.88); }
+      }
+      :focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 2px; }
+      a { text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    }
+
+    /* Article text (journal + case studies). Leading/tracking come from the curves. */
+    @layer components {
+      .prose-sj > * { max-width: 40rem; }
+      .prose-sj > * + * { margin-top: 1.5rem; }
+      .prose-sj p { font-size: 1.0625rem; }
+      .prose-sj p.lead { font-size: 1.25rem; }
+      .prose-sj code { font-family: var(--font-mono); font-size: 0.9em; }
+      @media (min-width: 64rem) { .prose-sj p { font-size: 1.125rem; } }
+    }
+  </style>
+  <title>Lumen Studio — Case study — Sergio Jardim</title>
+</head>
+<body class="p-2" id="top">
+<div class="grid grid-cols-4 gap-2 lg:grid-cols-12">
+
+  <!-- ================= NAV ================= -->
+  <header class="col-span-full grid grid-cols-subgrid gap-2">
+    <a href="index.html" class="col-span-3 flex items-center gap-3 bg-canvas px-4 py-4 lg:gap-3 lg:py-7 lg:px-5 xl:gap-3.5 xl:px-8">
+      <span class="keep-light grid size-7 shrink-0 grid-cols-[13px_1fr] grid-rows-2 gap-[3px] bg-ink p-[3px]" aria-hidden="true">
+        <span class="row-span-2 bg-red"></span><span class="bg-canvas"></span><span class="bg-blue"></span>
+      </span>
+      <span class="text-[1.1875rem] font-black whitespace-nowrap xl:text-[1.375rem]">Sergio Jardim</span>
+    </a>
+
+    <nav class="hidden items-center justify-between bg-canvas lg:col-span-7 lg:flex lg:px-6 xl:px-8" aria-label="Primary">
+      <ul class="flex items-center lg:gap-6 xl:gap-10">
+        <li><a class="eyebrow flex items-center gap-2 hover:underline" href="index.html#work" aria-current="page"><span class="size-2.5 bg-red" aria-hidden="true"></span>Work</a></li>
+        <li><a class="eyebrow hover:underline" href="index.html#journal">Journal</a></li>
+        <li><a class="eyebrow hover:underline" href="index.html#about">About</a></li>
+        <li><a class="eyebrow hover:underline" href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-6 xl:gap-8">
+        <button type="button" class="eyebrow-quiet whitespace-nowrap hover:underline" data-theme-toggle><span data-theme-label>Dark</span><span class="hidden xl:inline"> mode</span></button>
+        <a class="eyebrow-quiet hover:underline" href="#" hreflang="pt">PT / EN</a>
+      </div>
+    </nav>
+
+    <p class="eyebrow hidden items-center gap-2.5 bg-yellow whitespace-nowrap lg:col-span-2 lg:flex lg:px-4 xl:px-6 text-ink">
+      <span class="size-2.5 bg-ink" aria-hidden="true"></span>Available<span class="hidden xl:inline">&#160;· Q1</span>
+    </p>
+
+    <button id="menu-btn" type="button" class="col-span-1 flex flex-col items-center justify-center gap-1.5 bg-yellow lg:hidden text-ink" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="sr-only">Menu</span>
+      <span class="h-1 w-7 bg-ink" aria-hidden="true"></span>
+      <span class="h-1 w-7 bg-ink" aria-hidden="true"></span>
+      <span class="h-1 w-[18px] bg-ink" aria-hidden="true"></span>
+    </button>
+
+    <nav id="mobile-menu" class="col-span-full hidden grid-cols-subgrid gap-2 lg:hidden" aria-label="Mobile">
+      <a class="eyebrow col-span-4 bg-canvas px-5 py-4" href="index.html#work" aria-current="page">Work</a>
+      <a class="eyebrow col-span-4 bg-canvas px-5 py-4" href="index.html#journal">Journal</a>
+      <a class="eyebrow col-span-4 bg-canvas px-5 py-4" href="index.html#about">About</a>
+      <a class="eyebrow col-span-4 bg-canvas px-5 py-4" href="index.html#contact">Contact</a>
+      <button type="button" class="eyebrow-quiet col-span-4 bg-canvas px-5 py-4 text-left" data-theme-toggle><span data-theme-label>Dark</span> mode</button>
+      <a class="eyebrow-quiet col-span-2 bg-canvas px-5 py-4" href="#" hreflang="pt">PT / EN</a>
+      <p class="eyebrow col-span-2 bg-yellow px-5 py-4 text-ink">Available · Q1</p>
+    </nav>
+  </header>
+
+  <main class="col-span-full grid grid-cols-subgrid gap-2">
+    <article class="col-span-full grid grid-cols-subgrid gap-2">
+
+      <!-- ================= PROJECT HEADER ================= -->
+      <header class="col-span-full grid grid-cols-subgrid gap-2">
+        <div class="col-span-4 flex flex-col justify-between gap-12 bg-canvas px-5 pt-6 pb-8 lg:col-span-9 lg:aspect-[16/9] lg:px-12 lg:pt-10 lg:pb-12">
+          <div class="flex justify-between">
+            <a href="index.html#work" class="eyebrow hover:underline">← All work</a>
+            <p class="eyebrow-quiet">Case 07 / 24</p>
+          </div>
+          <div class="flex flex-col gap-6 lg:gap-7">
+            <h1 class="text-title font-black">Lumen Studio<span class="text-red">.</span></h1>
+            <p class="max-w-175 text-lg text-muted lg:text-2xl">A trilingual home for a video and photography studio on the Setúbal coast — built so the work loads first and the words step aside.</p>
+          </div>
+        </div>
+
+        <!-- Composition: mobile = one row (yellow · red · link); md = white / yellow+red / link stacked -->
+        <div class="col-span-4 grid grid-cols-subgrid gap-2 lg:col-span-3 lg:grid-rows-[auto_1fr_auto]">
+          <div class="hidden bg-canvas lg:col-span-3 lg:block lg:aspect-[2/1]" aria-hidden="true"></div>
+          <div class="col-span-1 aspect-square bg-yellow lg:aspect-auto text-ink" aria-hidden="true"></div>
+          <div class="col-span-1 bg-red lg:col-span-2" aria-hidden="true"></div>
+          <a href="#" class="col-span-2 flex items-center justify-between bg-canvas px-5 py-5 text-blue-fg hover:underline lg:col-span-3 lg:px-6">
+            <span class="eyebrow">Visit live site</span><span class="text-[1.375rem] font-black" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- ================= FACTS =================
+           Each fact is row-span-2 + grid-rows-subgrid: labels share one line, values share the next.
+           The gap between label and value sits inside a white cell, so it reads as space, not a bar. -->
+      <dl class="col-span-full grid grid-cols-subgrid gap-2">
+        <div class="col-span-4 row-span-2 grid grid-cols-1 grid-rows-subgrid gap-2 bg-canvas p-5 lg:col-span-3 lg:px-8 lg:pt-7 lg:pb-8">
+          <dt class="eyebrow text-red-fg">Client</dt>
+          <dd class="flex flex-col gap-1">
+            <span class="text-2xl font-black">Lumen Studio, Lda.</span>
+            <span class="text-base text-muted">Video &amp; photography · Setúbal</span>
+          </dd>
+        </div>
+        <div class="col-span-4 row-span-2 grid grid-cols-1 grid-rows-subgrid gap-2 bg-canvas p-5 lg:col-span-3 lg:px-8 lg:pt-7 lg:pb-8">
+          <dt class="eyebrow text-red-fg">Partners</dt>
+          <dd>
+            <ul class="flex flex-col gap-1 text-[1.0625rem]">
+              <li><strong class="font-bold">Marta Reis</strong> — copywriting (PT/EN)</li>
+              <li><strong class="font-bold">Atelier Sal</strong> — photography</li>
+              <li><strong class="font-bold">Julien Moreau</strong> — FR translation</li>
+            </ul>
+          </dd>
+        </div>
+        <div class="col-span-2 row-span-2 grid grid-cols-1 grid-rows-subgrid gap-2 bg-canvas p-5 lg:px-6 lg:pt-7 lg:pb-8">
+          <dt class="eyebrow text-red-fg">My role</dt>
+          <dd class="text-[1.0625rem]">Art direction<br>UI / UX design<br>Full-stack build<br>Hosting &amp; care</dd>
+        </div>
+        <div class="col-span-2 row-span-2 grid grid-cols-1 grid-rows-subgrid gap-2 bg-canvas p-5 lg:px-6 lg:pt-7 lg:pb-8">
+          <dt class="eyebrow text-red-fg">Stack</dt>
+          <dd class="text-[1.0625rem]">Laravel 12<br>Filament 4<br>Livewire<br>Tailwind CSS 4</dd>
+        </div>
+        <div class="col-span-2 row-span-2 grid grid-cols-1 grid-rows-subgrid gap-2 bg-yellow p-5 lg:col-span-1 lg:px-2.5 lg:pt-7 lg:pb-8 xl:px-4 text-ink">
+          <dt class="eyebrow">Year</dt>
+          <dd class="text-xl xl:text-2xl font-black">2026</dd>
+        </div>
+        <div class="col-span-2 row-span-2 grid grid-cols-1 grid-rows-subgrid gap-2 bg-canvas p-5 lg:col-span-1 lg:px-2.5 lg:pt-7 lg:pb-8 xl:px-4">
+          <dt class="eyebrow text-red-fg">Lang</dt>
+          <dd class="text-xl xl:text-2xl font-black">PT<br>EN<br>FR</dd>
+        </div>
+      </dl>
+
+      <!-- ================= BRIEF ================= -->
+      <section class="col-span-full grid grid-cols-subgrid gap-2" aria-labelledby="brief-title">
+        <div class="col-span-4 flex flex-col justify-between gap-10 bg-canvas p-5 lg:col-span-3 lg:p-8">
+          <p class="eyebrow text-red-fg">01 / Brief</p>
+          <h2 id="brief-title" class="text-[clamp(2rem,2.8vw,2.5rem)] font-black">Let the frames do the talking.</h2>
+        </div>
+        <div class="prose-sj col-span-4 bg-canvas px-5 py-8 lg:col-span-6 lg:px-12 lg:py-10">
+          <p class="lead">Lumen had an award-winning reel and a website that buried it under sliders and stock copy. Most visitors arrived on a phone, from Instagram, looking for one thing: proof.</p>
+          <p class="text-muted">We rebuilt the site around a single editorial grid. Projects are curated in Filament, images are served as responsive AVIF, and each language is written — not machine-translated — with our partners in Lisbon and Lyon.</p>
+        </div>
+        <dl class="col-span-4 grid gap-2 lg:col-span-3 lg:grid-rows-3">
+          <div class="flex flex-row-reverse py-4 items-center justify-between bg-canvas px-5 lg:px-7">
+            <dt class="eyebrow-quiet text-right text-xs">Booking<br>enquiries</dt>
+            <dd class="text-[2.75rem] font-black lg:text-[clamp(2rem,3.1vw,2.75rem)]">+64%</dd>
+          </div>
+          <div class="flex flex-row-reverse py-4 items-center justify-between bg-blue px-5 text-white lg:px-7">
+            <dt class="eyebrow-quiet text-right text-xs text-white">Mobile<br>LCP</dt>
+            <dd class="text-[2.75rem] font-black lg:text-[clamp(2rem,3.1vw,2.75rem)]">1.1s</dd>
+          </div>
+          <div class="flex flex-row-reverse py-4 items-center justify-between bg-canvas px-5 lg:px-7">
+            <dt class="eyebrow-quiet text-right text-xs">Languages,<br>hand-written</dt>
+            <dd class="text-[2.75rem] font-black lg:text-[clamp(2rem,3.1vw,2.75rem)]">3×</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- ================= GALLERY HEADER ================= -->
+      <section class="col-span-full grid grid-cols-subgrid gap-2" aria-labelledby="gallery-title">
+        <div class="col-span-1 flex items-end bg-red px-3 py-4 text-white lg:col-span-3 lg:px-8 lg:py-6">
+          <p class="eyebrow"><span class="lg:hidden">02</span><span class="hidden lg:inline">02 / Gallery</span></p>
+        </div>
+        <div class="col-span-3 flex flex-col justify-end gap-2 bg-canvas px-5 py-5 lg:col-span-9 lg:flex-row lg:items-end lg:justify-between lg:px-12 lg:py-6">
+          <h2 id="gallery-title" class="text-[clamp(2.25rem,3.9vw,3.5rem)] font-black">In the frame</h2>
+          <p class="eyebrow-quiet text-xs lg:text-[0.8125rem]">7 images · photography by Atelier Sal</p>
+        </div>
+      </section>
+
+      <!-- ================= GALLERY =================
+           One parent grid, three md row pairs (image track + caption track).
+           Every figure: row-span-2 grid-rows-subgrid → captions align across each row.
+           Placeholders are flat compositions; swap each .photo for an <img class="size-full object-cover">. -->
+      <section class="col-span-full grid grid-cols-subgrid gap-2" aria-label="Project images">
+
+        <figure class="col-span-4 row-span-2 grid grid-cols-1 grid-rows-subgrid gap-2 lg:col-span-8">
+          <div class="photo keep-light relative flex aspect-[4/3] flex-col overflow-hidden bg-sky lg:aspect-video" role="img" aria-label="Arrábida coastline at dawn">
+            <span class="absolute top-[27%] left-[65%] size-16 rounded-full bg-yellow lg:size-37.5 text-ink"></span>
+            <span class="flex-1"></span>
+            <span class="relative h-[16%] bg-moss"></span>
+            <span class="relative h-[36%] bg-blue"></span>
+          </div>
+          <figcaption class="flex flex-col gap-2 bg-canvas p-5 lg:flex-row lg:gap-8 lg:px-8 lg:pt-6 lg:pb-7">
+            <span class="eyebrow w-20 shrink-0 text-red-fg lg:pt-1">Fig. 01</span>
+            <span class="flex flex-1 flex-col gap-1.5">
+              <span class="card-title">Homepage hero — Arrábida at dawn</span>
+              <span class="card-text">A single full-bleed still replaces the old slider. It loads as a 38 KB AVIF placeholder, then swaps to the reel on interaction.</span>
+            </span>
+            <span class="eyebrow-quiet shrink-0 text-xs lg:pt-1 lg:text-right">Serra da Arrábida<br>35mm · f/8</span>
+          </figcaption>
+        </figure>
+
+        <figure class="col-span-2 row-span-2 grid grid-cols-1 grid-rows-subgrid gap-2 lg:col-span-4">
+          <div class="photo keep-light flex aspect-square items-end overflow-hidden justify-center gap-6 bg-panel px-4 pb-6 lg:aspect-auto lg:gap-14 lg:px-12 lg:pb-16" role="img" aria-label="The studio interior with a softbox">
+            <span class="flex flex-col items-center"><span class="h-22 w-14 border-4 border-ink bg-canvas lg:h-55 lg:w-35 lg:border-8"></span><span class="h-14 w-1 bg-ink lg:h-37.5 lg:w-2"></span></span>
+            <span class="size-12 rounded-full bg-red lg:size-27.5"></span>
+          </div>
+          <figcaption class="flex flex-col gap-1.5 bg-canvas p-4 lg:flex-row lg:gap-5 lg:px-7 lg:pt-6 lg:pb-7">
+            <span class="eyebrow w-20 shrink-0 text-red-fg lg:pt-1">Fig. 02</span>
+            <span class="flex flex-col gap-1.5">
+              <span class="card-title">The studio, Setúbal</span>
+              <span class="card-text">Used on the About page, cropped by focal point set in Filament.</span>
+            </span>
+          </figcaption>
+        </figure>
+
+        <figure class="col-span-2 row-span-2 grid grid-cols-1 grid-rows-subgrid gap-2 lg:col-span-4">
+          <div class="photo keep-light flex aspect-square flex-col items-center justify-end gap-2 overflow-hidden bg-canvas lg:aspect-auto lg:gap-3" role="img" aria-label="Portrait of the director">
+            <span class="size-12 rounded-full bg-ink lg:size-24"></span>
+            <span class="h-20 w-28 bg-blue lg:h-45 lg:w-55"></span>
+          </div>
+          <figcaption class="flex flex-col gap-1.5 bg-canvas p-4 lg:px-7 lg:pt-6 lg:pb-7">
+            <span class="eyebrow text-red-fg">Fig. 03</span>
+            <span class="card-title">Ana Lopes, director</span>
+            <span class="card-text">Team portraits share one grey sweep, so new hires drop in without a reshoot.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="col-span-4 row-span-2 grid grid-cols-1 grid-rows-subgrid gap-2 lg:col-span-5">
+          <div class="photo keep-light flex aspect-[3/2] items-center justify-center overflow-hidden bg-yellow text-ink" role="img" aria-label="Camera on set during the Salt campaign">
+            <span class="flex h-20 w-36 items-center justify-end bg-ink pr-4 lg:h-30 lg:w-50 lg:pr-5"><span class="size-4 bg-red lg:size-5"></span></span>
+            <span class="h-14 w-11 border-[8px] border-white bg-ink lg:h-21 lg:w-16 lg:border-[12px]"></span>
+          </div>
+          <figcaption class="flex flex-col gap-1.5 bg-canvas p-5 lg:px-7 lg:pt-6 lg:pb-7">
+            <span class="eyebrow text-red-fg">Fig. 04</span>
+            <span class="card-title">On set — “Salt” campaign</span>
+            <span class="card-text">Behind-the-scenes stills sit beside each film, so clients see the crew as well as the cut.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="col-span-4 row-span-2 grid grid-cols-1 grid-rows-subgrid gap-2 lg:col-span-3">
+          <div class="photo keep-light grid aspect-[3/2] grid-cols-2 grid-rows-3 gap-2 overflow-hidden bg-panel p-6 lg:aspect-auto lg:p-10" role="img" aria-label="Client proofing contact sheet">
+            <span class="bg-canvas"></span><span class="bg-blue"></span>
+            <span class="border-4 border-ink bg-red"></span><span class="bg-canvas"></span>
+            <span class="bg-canvas"></span><span class="bg-canvas"></span>
+          </div>
+          <figcaption class="flex flex-col gap-1.5 bg-canvas p-5 lg:px-7 lg:pt-6 lg:pb-7">
+            <span class="eyebrow text-red-fg">Fig. 05</span>
+            <span class="card-title">Client proofing</span>
+            <span class="card-text">Private galleries where clients flag their picks.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="col-span-4 row-span-2 grid grid-cols-1 grid-rows-subgrid gap-2 lg:col-span-9">
+          <div class="photo keep-light flex aspect-[4/3] items-end overflow-hidden bg-blue px-6 pt-8 lg:aspect-[20/9] lg:px-24 lg:pt-14" role="img" aria-label="The shipped homepage on desktop">
+            <div class="flex size-full flex-col border-[6px] border-b-0 border-ink bg-canvas lg:border-8 lg:border-b-0">
+              <div class="flex h-7 shrink-0 items-center justify-between border-b-[6px] border-ink px-3 lg:h-9 lg:border-b-8 lg:px-5">
+                <span class="text-xs font-black lg:text-sm">LUMEN</span>
+                <span class="flex gap-2 lg:gap-4"><span class="h-1.5 w-6 bg-panel lg:w-9"></span><span class="h-1.5 w-6 bg-panel lg:w-9"></span><span class="h-1.5 w-6 bg-panel lg:w-9"></span></span>
+              </div>
+              <div class="grid flex-1 grid-cols-[2fr_1fr] gap-1.5 bg-ink p-1.5 lg:gap-2 lg:p-2">
+                <div class="flex flex-col bg-sky"><span class="flex-1"></span><span class="h-[12%] bg-moss"></span><span class="h-[30%] bg-blue"></span></div>
+                <div class="grid grid-rows-[1fr_auto] gap-1.5 lg:gap-2">
+                  <div class="flex items-end bg-canvas p-2 lg:p-4"><span class="text-[clamp(0.75rem,1.8vw,1.625rem)] font-black">Films that feel like salt air.</span></div>
+                  <div class="h-6 bg-yellow lg:h-15 text-ink"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="flex flex-col gap-2 bg-canvas p-5 lg:flex-row lg:gap-8 lg:px-8 lg:pt-6 lg:pb-7">
+            <span class="eyebrow w-20 shrink-0 text-red-fg lg:pt-1">Fig. 06</span>
+            <span class="flex flex-col gap-1.5">
+              <span class="card-title">The shipped homepage</span>
+              <span class="card-text">Reel, manifesto and one call to action. Everything else is one click deep.</span>
+            </span>
+          </figcaption>
+        </figure>
+
+        <figure class="col-span-4 row-span-2 grid grid-cols-1 grid-rows-subgrid gap-2 lg:col-span-3">
+          <div class="photo keep-light flex aspect-square items-end justify-center overflow-hidden bg-red pt-10 lg:aspect-auto lg:pt-14" role="img" aria-label="The shipped homepage on mobile">
+            <div class="flex h-full w-50 flex-col gap-2 border-8 border-b-0 border-ink bg-canvas px-3 pt-7">
+              <div class="flex h-37.5 shrink-0 flex-col bg-sky"><span class="flex-1"></span><span class="h-5 bg-moss"></span><span class="h-11 bg-blue"></span></div>
+              <span class="text-xl font-black">Films that feel like salt air.</span>
+              <span class="h-9 shrink-0 bg-yellow text-ink"></span>
+            </div>
+          </div>
+          <figcaption class="flex flex-col gap-1.5 bg-canvas p-5 lg:px-7 lg:pt-6 lg:pb-7">
+            <span class="eyebrow text-red-fg">Fig. 07</span>
+            <span class="card-title">Mobile first</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- ================= RELATED =================
+           md: two 6-col halves under one header row. Mobile reorders: work header → cards → writing header → posts. -->
+      <section class="col-span-full grid grid-cols-subgrid gap-2" aria-label="Related">
+        <div class="order-1 col-span-4 flex items-end justify-between bg-canvas px-5 py-5 lg:order-none lg:col-span-6 lg:px-8 lg:py-6">
+          <h2 class="text-[clamp(2rem,3.1vw,2.75rem)] font-black">Related work</h2>
+          <p class="eyebrow text-red-fg">03 / More</p>
+        </div>
+        <div class="order-3 col-span-4 flex items-end justify-between bg-canvas px-5 py-5 lg:order-none lg:col-span-6 lg:px-8 lg:py-6">
+          <h2 class="text-[clamp(2rem,3.1vw,2.75rem)] font-black">Related writing</h2>
+          <p class="eyebrow hidden text-blue-fg sm:block">From the Journal</p>
+        </div>
+
+        <article class="relative order-2 col-span-2 row-span-2 grid grid-cols-1 grid-rows-subgrid gap-2 lg:order-none lg:col-span-3">
+          <div class="keep-light flex aspect-[4/3] bg-blue pt-6 pl-6 lg:pt-10 lg:pl-11" aria-hidden="true">
+            <div class="flex flex-1 items-center border-t-[6px] border-l-[6px] border-ink bg-canvas px-3 lg:px-5">
+              <span class="text-[clamp(0.9375rem,1.7vw,1.5rem)] font-black">One content model. Every language.</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-1 bg-canvas p-4 lg:px-6 lg:pt-5 lg:pb-6">
+            <h3 class="card-title"><a href="#" class="after:absolute after:inset-0 hover:underline">Lynx CMS</a></h3>
+            <p class="eyebrow-quiet text-xs">Product · i18n</p>
+          </div>
+        </article>
+
+        <article class="relative order-2 col-span-2 row-span-2 grid grid-cols-1 grid-rows-subgrid gap-2 lg:order-none lg:col-span-3">
+          <div class="keep-light flex aspect-[4/3] items-center justify-center bg-yellow text-ink" aria-hidden="true">
+            <div class="grid size-20 grid-cols-5 grid-rows-5 gap-1 border-[5px] border-ink bg-canvas p-1.5 lg:size-30 lg:gap-1.5 lg:border-[6px] lg:p-2.5">
+              <span class="bg-ink"></span><span class="bg-ink"></span><span></span><span class="bg-ink"></span><span class="bg-ink"></span>
+              <span class="bg-ink"></span><span class="bg-ink"></span><span class="bg-ink"></span><span class="bg-ink"></span><span class="bg-ink"></span>
+              <span></span><span class="col-span-3 bg-red"></span><span></span>
+              <span class="bg-ink"></span><span class="bg-ink"></span><span></span><span></span><span class="bg-ink"></span>
+              <span class="bg-ink"></span><span class="bg-ink"></span><span></span><span class="bg-blue"></span><span class="bg-ink"></span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-1 bg-canvas p-4 lg:px-6 lg:pt-5 lg:pb-6">
+            <h3 class="card-title"><a href="#" class="after:absolute after:inset-0 hover:underline">Shortlink</a></h3>
+            <p class="eyebrow-quiet text-xs">SaaS · Laravel</p>
+          </div>
+        </article>
+
+        <!-- Posts: each row is grid-cols-subgrid → number (1) / title (4 md, 2 mobile) / read time (1) -->
+        <ol class="order-4 col-span-4 grid grid-cols-subgrid gap-2 lg:order-none lg:col-span-6 lg:row-span-2 lg:grid-rows-3">
+          <li class="relative col-span-full grid grid-cols-subgrid gap-2">
+            <span class="col-span-1 bg-canvas px-3 py-5 font-mono text-[0.8125rem] font-medium tracking-[0.12em] lg:px-4">029</span>
+            <div class="col-span-2 flex flex-col justify-center gap-1.5 bg-canvas p-4 lg:col-span-4 lg:px-6 lg:py-5">
+              <h3 class="text-[clamp(1rem,1.5vw,1.3125rem)] font-black"><a href="#" class="after:absolute after:inset-0 hover:underline">Designing a trilingual site for people, not translators</a></h3>
+              <p class="eyebrow text-xs text-blue-fg">Design · i18n · 14 Oct</p>
+            </div>
+            <span class="col-span-1 flex flex-col items-center justify-center bg-red text-white"><span class="text-2xl font-black">5</span><span class="font-mono text-xs tracking-[0.12em] uppercase">min</span></span>
+          </li>
+          <li class="relative col-span-full grid grid-cols-subgrid gap-2">
+            <span class="col-span-1 bg-canvas px-3 py-5 font-mono text-[0.8125rem] font-medium tracking-[0.12em] lg:px-4">026</span>
+            <div class="col-span-2 flex flex-col justify-center gap-1.5 bg-canvas p-4 lg:col-span-4 lg:px-6 lg:py-5">
+              <h3 class="text-[clamp(1rem,1.5vw,1.3125rem)] font-black"><a href="#" class="after:absolute after:inset-0 hover:underline">Serving AVIF from Laravel without a CDN bill</a></h3>
+              <p class="eyebrow text-xs text-blue-fg">Performance · 18 Aug</p>
+            </div>
+            <span class="col-span-1 flex flex-col items-center justify-center bg-canvas"><span class="text-2xl font-black">9</span><span class="font-mono text-xs tracking-[0.12em] uppercase">min</span></span>
+          </li>
+          <li class="relative col-span-full grid grid-cols-subgrid gap-2">
+            <span class="col-span-1 bg-canvas px-3 py-5 font-mono text-[0.8125rem] font-medium tracking-[0.12em] lg:px-4">021</span>
+            <div class="col-span-2 flex flex-col justify-center gap-1.5 bg-canvas p-4 lg:col-span-4 lg:px-6 lg:py-5">
+              <h3 class="text-[clamp(1rem,1.5vw,1.3125rem)] font-black"><a href="#" class="after:absolute after:inset-0 hover:underline">Focal points in Filament: cropping photos that survive every breakpoint</a></h3>
+              <p class="eyebrow text-xs text-blue-fg">Filament · Images · 02 May</p>
+            </div>
+            <span class="col-span-1 flex flex-col items-center justify-center bg-yellow text-ink"><span class="text-2xl font-black">6</span><span class="font-mono text-xs tracking-[0.12em] uppercase">min</span></span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ================= PAGER ================= -->
+      <nav class="col-span-full grid grid-cols-subgrid gap-2" aria-label="More case studies">
+        <a href="#" class="hidden flex-col justify-between bg-canvas px-8 py-7 hover:underline lg:col-span-3 lg:flex">
+          <span class="eyebrow-quiet">← Previous</span>
+          <span class="text-[1.625rem] font-black">Shortlink</span>
+        </a>
+        <a href="#" class="group col-span-4 grid grid-cols-subgrid gap-2 lg:col-span-9">
+          <div class="col-span-3 flex flex-col justify-end gap-4 bg-canvas p-5 lg:col-span-8 lg:flex-row lg:items-end lg:justify-between lg:px-12 lg:py-7">
+            <span class="flex flex-col gap-2.5">
+              <span class="eyebrow text-red-fg">Next case</span>
+              <span class="text-[clamp(2.25rem,4.5vw,4rem)] font-black group-hover:underline">Lex Rural</span>
+            </span>
+            <span class="hidden w-80 text-lg text-muted lg:block">Vector search over Portuguese housing law.</span>
+          </div>
+          <span class="col-span-1 flex items-center justify-center bg-blue text-[2.5rem] font-black text-white" aria-hidden="true">→</span>
+        </a>
+      </nav>
+    </article>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="col-span-full grid grid-cols-subgrid gap-2">
+    <div class="col-span-1 bg-yellow lg:hidden text-ink" aria-hidden="true"></div>
+    <p class="eyebrow-quiet col-span-3 flex items-center bg-canvas px-5 py-4 lg:col-span-4 lg:px-8 lg:py-5">© 2026 Sergio Jardim</p>
+    <div class="hidden items-center justify-between bg-canvas px-12 lg:col-span-8 lg:flex">
+      <p class="eyebrow-quiet">Built with Laravel · Tailwind CSS grid &amp; subgrid</p>
+      <a href="#top" class="eyebrow-quiet hover:underline">Back to top ↑</a>
+    </div>
+  </footer>
+</div>
+<script>
+  const btn = document.getElementById('menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    menu.classList.toggle('hidden', open);
+    menu.classList.toggle('grid', !open);
+  });
+
+  // Theme: follows the system until the visitor chooses; the choice is remembered.
+  const root = document.documentElement;
+  const darkQuery = matchMedia('(prefers-color-scheme: dark)');
+  const isDark = () => (root.dataset.theme || (darkQuery.matches ? 'dark' : 'light')) === 'dark';
+  const syncToggles = () => document.querySelectorAll('[data-theme-label]').forEach((l) => {
+    l.textContent = isDark() ? 'Light' : 'Dark';
+  });
+  document.querySelectorAll('[data-theme-toggle]').forEach((b) => b.addEventListener('click', () => {
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    syncToggles();
+  }));
+  darkQuery.addEventListener('change', syncToggles);
+  syncToggles();
+</script>
+</body>
+</html>

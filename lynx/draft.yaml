@@ -1,0 +1,346 @@
+# yaml-language-server: $schema=./draft.schema.json
+#
+# Sergio Jardim, portfolio and journal, from the portfolio5 layouts (index.html,
+# project-lumen-studio.html, journal-article.html). English and Portuguese, as the PT / EN switch.
+#
+# Pages are built from sections: each block type of a matrix is one composition the designer
+# built and tested at every width, and its view owns its grid code. Editors choose, order and
+# fill sections, and adjust them only through closed choices (accent, width, heading size,
+# caption side, pictures per row). Views map each choice to full class names, and code such as
+# App\Layout\WorkGrid turns the choices into a valid composition, so editors never set spans,
+# row spans or colours themselves (DESIGN.md §4).
+#
+# Wording that belongs to the design ("01 / Work", "Contents", "Next article") stays out of the
+# fields: views write it as site texts (@string). Numbers the layouts compute ("Case 07 / 24",
+# "2019 — 2026", the article's contents) are not stored either.
+
+languages:
+  en: { name: English, default: true }
+  pt: { name: Português, locale: pt-PT, fallback: en }
+
+fields:
+  # Content shared by several sections and templates.
+  summary: textarea
+  heading: text:160
+  lede: textarea label:"Introduction"
+  body: textarea:html tools:code,code_block
+  year: integer min:1990 max:2100
+
+  # Adjustments: closed choices with a design meaning, shared by every language.
+  accent:
+    type: choice
+    input: radios
+    default: none
+    description: The colour of the section's accent cell. Two sections in a row never share one.
+    options:
+      None: { pt: Nenhuma }
+      Red: { pt: Vermelho }
+      Blue: { pt: Azul }
+      Yellow: { pt: Amarelo }
+  emphasis:
+    type: choice
+    input: radios
+    default: normal
+    label: { en: Heading size, pt: Tamanho do título }
+    options:
+      Normal: { pt: Normal }
+      Display: { pt: Destaque }
+  size:
+    type: choice
+    input: radios
+    default: medium
+    label: { en: Width, pt: Largura }
+    options:
+      Wide: { pt: Larga }
+      Medium: { pt: Média }
+      Narrow: { pt: Estreita }
+  caption_side:
+    type: choice
+    input: radios
+    default: left
+    label: { en: Caption, pt: Legenda }
+    options:
+      Left: { pt: À esquerda }
+      Right: { pt: À direita }
+  per_row:
+    type: choice
+    input: radios
+    default: three
+    label: { en: Pictures per row, pt: Imagens por linha }
+    options:
+      Two: { pt: Duas }
+      Three: { pt: Três }
+
+  # Section content.
+  hero_role: text:80 label:"Role line"
+  location: text:80
+  projects: page:project max:8
+  all_projects_link: toggle label:"Link to all projects"
+  list_size: integer min:1 max:12 label:"Show"
+  note_title: text:60
+  note_text: textarea
+  quote: textarea
+  photo: images max_files:1
+  caption_title: text:160
+  caption_text: textarea
+  caption_meta: text:120 description:"Place, lens or settings."
+  gallery_credit: text:160 description:"Under the heading, such as who took the photos."
+  result_value: text:20 translatable:false label:"Value"
+  result_label: text:60 label:"Label"
+  related_projects: page:project max:2
+  related_posts: page:post max:3 label:"Related writing"
+  section_heading: text:160 description:"Leave empty for the introduction."
+
+  # The sections of the home page and of a project's case study. A template offers only its own
+  # types (allowed_types). Results and pictures are blocks of their own, indented under a brief or
+  # a gallery: App\Layout\Sections gathers them under it.
+  sections:
+    type: matrix
+    label: { en: Sections, pt: Secções }
+    add_label: Add section
+    item_label: "{heading}"
+    collapse: collapsed
+    max_depth: 1
+    types:
+      - slug: hero
+        label: Hero
+        fields:
+          - heading*
+          - { name: hero_role, width: 50 }
+          - { name: location, width: 50 }
+          - lede
+          - { name: emphasis, width: 50 }
+          - { name: accent, width: 50 }
+      - slug: work
+        label: { en: Work grid, pt: Grelha de trabalho }
+        fields: [heading, lede, projects*, all_projects_link]
+      - slug: journal
+        label: { en: Latest articles, pt: Últimos artigos }
+        fields: [heading, list_size]
+      - slug: contact
+        label: { en: Contact, pt: Contacto }
+        fields: [heading*, accent]
+      - slug: brief
+        label: { en: Brief, pt: Desafio }
+        fields: [heading*, body]
+      - slug: result
+        label: { en: Result, pt: Resultado }
+        fields: [{ name: result_value, required: true, width: 33 }, { name: result_label, required: true, width: 67 }]
+      - slug: gallery
+        label: { en: Gallery, pt: Galeria }
+        fields: [heading, gallery_credit, per_row]
+      - slug: picture
+        label: { en: Picture, pt: Imagem }
+        fields: [photo*, caption_title, caption_text, caption_meta]
+      - slug: figure
+        label: { en: Figure, pt: Figura }
+        fields: [photo*, caption_title, caption_text, { name: caption_side, width: 50 }, { name: size, width: 50 }]
+      - slug: text
+        label: { en: Text and note, pt: Texto e nota }
+        fields: [heading, body*, note_title, note_text, accent]
+      - slug: quote
+        label: { en: Quote, pt: Citação }
+        fields: [quote*, accent]
+      - slug: related
+        label: { en: Related, pt: Relacionados }
+        fields: [related_projects, related_posts]
+
+  # The body of a journal article: one grid row per section.
+  content:
+    type: matrix
+    label: { en: Content, pt: Conteúdo }
+    add_label: Add block
+    types:
+      - slug: section
+        label: { en: Section, pt: Secção }
+        fields: [section_heading, body*, note_title, note_text, accent]
+      - slug: figure
+        label: { en: Figure, pt: Figura }
+        fields: [photo*, caption_title, caption_text, caption_side]
+      - slug: quote
+        label: { en: Quote, pt: Citação }
+        fields: [quote*, accent]
+
+  # Facts of a project: structured data that cards, lists and filters read.
+  disciplines:
+    type: choice
+    multiple: true
+    options:
+      Product: { pt: Produto }
+      Code: { pt: Código }
+      SaaS: { pt: SaaS }
+      Design: { pt: Design }
+      Identity: { pt: Identidade }
+      i18n: { pt: i18n }
+  card_image: images max_files:1 label:"Card picture"
+  live_url: url translatable:false label:"Live site"
+  client: text:120
+  client_note: text:120 label:"About the client"
+  partner_name: text:120
+  partner_role: text:120
+  partners:
+    type: repeater
+    fields: [partner_name*, partner_role]
+    item_label: "{partner_name} · {partner_role}"
+    add_label: Add partner
+  roles: textarea label:"My role" description:"One per line."
+  stack: textarea translatable:false description:"One per line."
+  project_languages: choice:PT,EN,FR,ES,DE multiple label:"Languages"
+
+  # Journal posts.
+  published_on: date
+  issue_number: integer min:1 label:"Issue number"
+  reading_time: integer min:1 label:"Reading time (minutes)"
+  topics: choice:CSS,Tailwind,Laravel,Data,Design,i18n multiple
+
+  # Site settings: the author, contact details and footer every page shows.
+  owner_name: text:120 translatable:false label:"Name"
+  owner_bio: text:160 label:"Short bio" description:"Under the name at the end of each article."
+  email: email
+  link_label: text:60
+  link_url: url translatable:false
+  social_links:
+    type: repeater
+    fields: [link_label*, link_url*]
+    item_label: "{link_label}"
+    add_label: Add link
+  footer_text: text:160
+
+templates:
+  home:
+    fields:
+      - title*
+      - { name: sections, allowed_types: [hero, work, journal, text, quote, contact] }
+
+  projects:
+    label: { en: Work, pt: Trabalho }
+    singleton: true
+    children: [project]
+    fields: [title*, summary]
+
+  project:
+    label: { en: Project, pt: Projeto }
+    parents: [projects]
+    children: false
+    tabs: { facts: Facts }
+    fields:
+      - title*
+      - summary*
+      - lede
+      - section: Card
+        fields:
+          - card_image
+          - { name: size, label: Width on the work grid, width: 50 }
+          - { name: year, width: 50 }
+          - disciplines
+      - { name: sections, label: Case study, allowed_types: [brief, result, gallery, picture, figure, text, quote, related] }
+      - section: Facts
+        tab: facts
+        fields:
+          - { name: client, width: 50 }
+          - { name: client_note, width: 50 }
+          - partners
+          - { name: roles, width: 50 }
+          - { name: stack, width: 50 }
+          - project_languages
+          - live_url
+
+  journal:
+    label: { en: Journal, pt: Diário }
+    singleton: true
+    children: [post]
+    fields: [title*, summary]
+
+  post:
+    label: { en: Article, pt: Artigo }
+    parents: [journal]
+    children: false
+    fields:
+      - title*
+      - summary*
+      - { name: published_on, required: true, width: 33 }
+      - { name: issue_number, width: 33 }
+      - { name: reading_time, width: 33 }
+      - topics
+      - content
+
+  site_settings:
+    label: { en: Site settings, pt: Definições do site }
+    url: false
+    singleton: true
+    fields:
+      - title*
+      - { name: owner_name, width: 50 }
+      - { name: owner_bio, width: 50 }
+      - email
+      - social_links
+      - footer_text
+
+pages:
+  /work: { template: projects, title: Work, summary: "Products, platforms and identities, designed and built end to end." }
+  /work/lynx-cms:
+    template: project
+    title: Lynx CMS
+    summary: Open-source multilingual CMS for Laravel
+    year: 2026
+    size: wide
+    disciplines: [product, code]
+  /work/shortlink:
+    template: project
+    title: Shortlink
+    summary: B2B SaaS for QR codes and short links
+    year: 2026
+    size: medium
+    disciplines: [saas]
+  /work/lumen-studio:
+    template: project
+    title: Lumen Studio
+    summary: Multilingual site for a video and photo studio
+    lede: A trilingual home for a video and photography studio on the Setúbal coast, built so the work loads first and the words step aside.
+    year: 2026
+    size: narrow
+    disciplines: [design, code]
+    client: Lumen Studio, Lda.
+    client_note: Video and photography, Setúbal
+    roles: "Art direction\nUI / UX design\nFull-stack build\nHosting and care"
+    stack: "Laravel 12\nFilament 4\nLivewire\nTailwind CSS 4"
+    project_languages: [pt, en, fr]
+  /work/lex-rural:
+    template: project
+    title: Lex Rural
+    summary: Vector search over Portuguese housing law
+    year: 2025
+    size: medium
+    disciplines: [product, code]
+  /journal: { template: journal, title: Journal }
+  /journal/subgrid-is-the-layout-primitive:
+    template: post
+    title: Subgrid is the layout primitive I waited a decade for
+    summary: How grid-rows-subgrid keeps card captions aligned without a single magic number.
+    published_on: 2026-11-18
+    issue_number: 31
+    reading_time: 7
+    topics: [css, tailwind]
+  /journal/modelling-content-like-processwire:
+    template: post
+    title: Modelling content like ProcessWire, in Laravel
+    summary: An EAV schema that stays fast, typed and pleasant to query from Eloquent.
+    published_on: 2026-11-02
+    issue_number: 30
+    reading_time: 12
+    topics: [laravel, data]
+  /journal/designing-a-trilingual-site:
+    template: post
+    title: Designing a trilingual site for people, not translators
+    summary: Notes from volunteering on websites for animal-welfare associations.
+    published_on: 2026-10-14
+    issue_number: 29
+    reading_time: 5
+    topics: [design, i18n]
+  /site-settings:
+    template: site_settings
+    title: Site settings
+    owner_name: Sergio Jardim
+    owner_bio: Designer and Laravel developer, Portugal.
+    email: hello@sergiojardim.pt
+    footer_text: Built with Laravel and Tailwind CSS grid and subgrid
