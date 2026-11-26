@@ -16,7 +16,8 @@ namespace App\Layout;
  * - On mobile, rows have 4 columns: wide cards take all 4, the others 2. A half card with no
  *   partner beside it takes all 4, so no row ends with an empty cell.
  * - One lead picture per row sets the row's height (DESIGN.md §4): the first card of each lg row
- *   keeps a proportion and the others stretch to it. On mobile, full rows are 16:9 and halves square.
+ *   keeps a proportion and the others stretch to it: 21:9 when it fills the row alone, 16:9 from 7
+ *   columns, 4:3 below. On mobile, full rows are 16:9 and halves square.
  *
  * Class names are written out in full, so Tailwind's scanner finds them (DESIGN.md §5, rule 6).
  */
@@ -67,6 +68,7 @@ final class CardRows
     {
         return match (true) {
             ! $isLead => 'lg:aspect-auto',
+            $span === self::COLUMNS => 'lg:aspect-[21/9]',
             $span >= self::WIDTHS['wide'] => 'lg:aspect-video',
             default => 'lg:aspect-[4/3]',
         };

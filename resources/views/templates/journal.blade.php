@@ -1,4 +1,4 @@
-{{-- Journal: every article, newest first, as rows that keep date, title, topics and time in lanes. --}}
+{{-- Journal: every article, newest first, as rows that keep date, title, tags and time in lanes. --}}
 @php
     $posts = [...$page->children('template=post, sort=-published_on')];
 @endphp

@@ -1,12 +1,12 @@
 @props(['post', 'index' => 0])
 {{--
-    An article in the journal list. Each row is a grid-cols-subgrid, so dates, titles, topics and
+    An article in the journal list. Each row is a grid-cols-subgrid, so dates, titles, tags and
     reading times stay in lanes however long a title runs. The reading time cell's colour turns
     with the row, so two rows never stack the same colour.
 --}}
 @php
     $minutes = ['bg-yellow text-ink', 'bg-blue text-white', 'bg-canvas'];
-    $topics = collect([...($post->topics ?? [])])->map(fn ($topic) => $topic->label())->implode(' · ');
+    $tags = collect([...($post->tags ?? [])])->map(fn ($tag) => (string) $tag->title)->implode(' · ');
 @endphp
 <li class="relative col-span-full grid grid-cols-subgrid gap-2">
     <div class="col-span-4 flex items-center justify-between bg-canvas px-5 py-3.5 lg:col-span-2 lg:flex-col lg:items-start lg:px-8 lg:py-7">
@@ -23,7 +23,7 @@
             <p class="card-text">@field($post->summary)</p>
         @endif
     </div>
-    <div class="col-span-3 flex items-center bg-canvas px-5 py-4 lg:col-span-2 lg:px-8"><p class="eyebrow text-blue-fg">{{ $topics }}</p></div>
+    <div class="col-span-3 flex items-center bg-canvas px-5 py-4 lg:col-span-2 lg:px-8"><p class="eyebrow text-blue-fg">{{ $tags }}</p></div>
     <div class="col-span-1 flex items-center justify-center gap-1 lg:flex-col {{ $minutes[$index % count($minutes)] }}">
         <span class="text-xl font-black lg:text-[1.75rem]">{{ $post->reading_time ?? '–' }}</span>
         <span class="font-mono text-xs tracking-[0.12em] uppercase">@string('journal.minutes', ['en' => 'min', 'pt' => 'min'], scope: 'site')</span>

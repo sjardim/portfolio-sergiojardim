@@ -19,7 +19,7 @@
     $position = array_search((int) $page->id, $ids, true);
     $next = $position === false ? null : ($siblings[$position + 1] ?? null);
     $site = \App\Support\Site::settings();
-    $topics = collect([...($page->topics ?? [])])->map(fn ($topic) => $topic->label())->implode(' · ');
+    $tags = [...($page->tags ?? [])];
 @endphp
 <x-layouts.site :page="$page" current="journal">
     {{-- The first row (the title header) takes what a short page leaves; see the layout. --}}
@@ -57,7 +57,11 @@
                 </div>
             </div>
             <div class="col-span-4 grid grid-cols-subgrid gap-2 lg:col-start-1 lg:col-end-4 lg:row-start-2">
-                <p class="eyebrow col-span-3 flex items-center bg-canvas px-5 py-4 text-blue-fg lg:col-span-2 lg:px-8 lg:py-6">{{ $topics }}</p>
+                <p class="eyebrow col-span-3 flex flex-wrap items-center gap-x-2 bg-canvas px-5 py-4 text-blue-fg lg:col-span-2 lg:px-8 lg:py-6">
+                    @foreach ($tags as $tag)
+                        <a href="{{ $tag->url }}" class="hover:underline">@field($tag->title)</a>@unless ($loop->last)<span aria-hidden="true">·</span>@endunless
+                    @endforeach
+                </p>
                 <div class="col-span-1 bg-yellow" aria-hidden="true"></div>
             </div>
         </header>

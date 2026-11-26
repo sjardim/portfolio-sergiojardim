@@ -1,0 +1,10 @@
+uuid: db0e62ec-4018-4a41-9417-63ef027d5e5a
+name: tags
+type: page
+label:
+  en: Tags
+  pt: Etiquetas
+translatable: false
+settings:
+  templates:
+    - tag

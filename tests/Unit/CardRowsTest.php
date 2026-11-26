@@ -69,6 +69,13 @@ final class CardRowsTest extends TestCase
         $this->assertSame('col-span-4 lg:col-span-12', $rows['link']);
     }
 
+    public function test_a_card_that_fills_its_row_alone_gets_a_wide_picture(): void
+    {
+        $this->assertSame('aspect-video lg:aspect-[21/9]', CardRows::arrange(['medium'])['cards'][0]['picture']);
+        // On phones the two medium cards pair up, so this one is square there.
+        $this->assertSame('aspect-square lg:aspect-[21/9]', CardRows::arrange(['wide', 'medium', 'medium'])['cards'][2]['picture']);
+    }
+
     public function test_a_half_card_without_a_partner_takes_the_whole_mobile_row(): void
     {
         $this->assertSame('col-span-4 lg:col-span-12', CardRows::arrange(['medium'])['cards'][0]['span']);

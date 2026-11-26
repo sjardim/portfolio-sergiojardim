@@ -6,7 +6,7 @@
 --}}
 @php
     $placeholders = ['bg-blue', 'bg-yellow', 'bg-panel', 'bg-red'];
-    $details = collect([...($project->disciplines ?? [])])->map(fn ($discipline) => $discipline->label())->push($project->year)->filter()->implode(' · ');
+    $details = collect([...($project->categories ?? [])])->map(fn ($category) => (string) $category->title)->push($project->year)->filter()->implode(' · ');
 @endphp
 <article class="relative row-span-2 grid grid-cols-1 grid-rows-subgrid gap-2 {{ $span }}" data-card="{{ $project->id }}">
     @if ($project->card_image)

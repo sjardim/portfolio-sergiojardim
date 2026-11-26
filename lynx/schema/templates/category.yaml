@@ -1,0 +1,14 @@
+uuid: 59691c7b-cee1-46cd-948e-534eed03b9fa
+name: category
+label:
+  en: Category
+  pt: Categoria
+settings:
+  allow_children: false
+  parent_templates:
+    - categories
+fields:
+  -
+    name: title
+    required: true
+  - summary

@@ -185,6 +185,18 @@ fields:
   reading_time: integer min:1 label:"Reading time (minutes)"
   topics: choice:CSS,Tailwind,Laravel,Data,Design,i18n multiple
 
+  # Categories (projects only) and tags (projects and articles): pages of their own, so each has
+  # an address that lists what carries it.
+  categories:
+    type: page
+    templates: [category]
+    input: checkboxes
+    label: { en: Categories, pt: Categorias }
+  tags:
+    type: page
+    templates: [tag]
+    label: { en: Tags, pt: Etiquetas }
+
   # Site settings: the author, contact details and footer every page shows.
   owner_name: text:120 translatable:false label:"Name"
   owner_bio: text:160 label:"Short bio" description:"Under the name at the end of each article."
@@ -231,6 +243,8 @@ templates:
               pt: Os cartões enchem as linhas pela ordem, por isso um cartão pode encolher ou crescer para fechar a sua linha, e mudar a ordem muda as larguras. Nos telemóveis, os cartões Médios e Estreitos juntam-se dois a dois pela ordem; um que fique sem par ocupa a linha inteira.
           - { name: year, width: 50 }
           - disciplines
+          - categories
+          - tags
       - { name: sections, label: Case study, allowed_types: [brief, result, gallery, picture, figure, text, quote, related] }
       - section: Facts
         tab: facts
@@ -260,7 +274,29 @@ templates:
       - { name: issue_number, width: 33 }
       - { name: reading_time, width: 33 }
       - topics
+      - tags
       - content
+
+  categories:
+    label: { en: Categories, pt: Categorias }
+    singleton: true
+    children: [category]
+    fields: [title*, summary]
+  category:
+    label: { en: Category, pt: Categoria }
+    parents: [categories]
+    children: false
+    fields: [title*, summary]
+  tags:
+    label: { en: Tags, pt: Etiquetas }
+    singleton: true
+    children: [tag]
+    fields: [title*, summary]
+  tag:
+    label: { en: Tag, pt: Etiqueta }
+    parents: [tags]
+    children: false
+    fields: [title*]
 
   site_settings:
     label: { en: Site settings, pt: Definições do site }
@@ -276,6 +312,18 @@ templates:
       - availability
 
 pages:
+  /categories: { template: categories, title: Categories }
+  /categories/websites: { template: category, title: Websites }
+  /categories/books: { template: category, title: Books }
+  /categories/reports: { template: category, title: Reports }
+  /categories/logos: { template: category, title: Logos }
+  /tags: { template: tags, title: Tags }
+  /tags/css: { template: tag, title: CSS }
+  /tags/tailwind: { template: tag, title: Tailwind }
+  /tags/laravel: { template: tag, title: Laravel }
+  /tags/data: { template: tag, title: Data }
+  /tags/design: { template: tag, title: Design }
+  /tags/i18n: { template: tag, title: i18n }
   /work: { template: projects, title: Work, summary: "Products, platforms and identities, designed and built end to end." }
   /work/lynx-cms:
     template: project

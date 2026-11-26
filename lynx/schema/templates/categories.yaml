@@ -1,0 +1,15 @@
+uuid: db989267-0004-4870-9da7-6c7d925d1800
+name: categories
+label:
+  en: Categories
+  pt: Categorias
+settings:
+  singleton: true
+  allow_children: true
+  child_templates:
+    - category
+fields:
+  -
+    name: title
+    required: true
+  - summary

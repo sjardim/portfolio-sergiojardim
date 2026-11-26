@@ -1,0 +1,11 @@
+uuid: d668d77d-5450-45b3-ae31-2e5c73748bed
+name: categories
+type: page
+label:
+  en: Categories
+  pt: Categorias
+translatable: false
+settings:
+  templates:
+    - category
+  input: checkboxes

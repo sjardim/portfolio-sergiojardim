@@ -27,7 +27,7 @@
                 <span class="col-span-1 bg-canvas px-3 py-5 font-mono text-[0.8125rem] font-medium tracking-[0.12em] lg:px-4">{{ sprintf('%03d', $post->issue_number ?? 0) }}</span>
                 <div class="col-span-2 flex flex-col justify-center gap-1.5 bg-canvas p-4 lg:col-span-4 lg:px-6 lg:py-5">
                     <h3 class="text-[clamp(1rem,1.5vw,1.3125rem)] font-black"><a href="{{ $post->url }}" class="after:absolute after:inset-0 hover:underline">@field($post->title)</a></h3>
-                    <p class="eyebrow text-xs text-blue-fg">{{ collect([...($post->topics ?? [])])->map(fn ($topic) => $topic->label())->implode(' · ') }}</p>
+                    <p class="eyebrow text-xs text-blue-fg">{{ collect([...($post->tags ?? [])])->map(fn ($tag) => (string) $tag->title)->implode(' · ') }}</p>
                 </div>
                 <span class="col-span-1 flex flex-col items-center justify-center {{ $minutes[$loop->index % 3] }}"><span class="text-2xl font-black">{{ $post->reading_time ?? '–' }}</span><span class="font-mono text-xs tracking-[0.12em] uppercase">@string('journal.minutes', ['en' => 'min', 'pt' => 'min'], scope: 'site')</span></span>
             </li>

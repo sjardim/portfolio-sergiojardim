@@ -1,0 +1,13 @@
+uuid: 664b1011-36e4-4a19-8b7b-34913e01fbd3
+name: tag
+label:
+  en: Tag
+  pt: Etiqueta
+settings:
+  allow_children: false
+  parent_templates:
+    - tags
+fields:
+  -
+    name: title
+    required: true

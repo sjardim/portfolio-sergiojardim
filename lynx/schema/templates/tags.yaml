@@ -1,0 +1,15 @@
+uuid: 2d8f50fb-2fcd-4d93-a60d-568cc4695412
+name: tags
+label:
+  en: Tags
+  pt: Etiquetas
+settings:
+  singleton: true
+  allow_children: true
+  child_templates:
+    - tag
+fields:
+  -
+    name: title
+    required: true
+  - summary
