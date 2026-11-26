@@ -1,5 +1,5 @@
 /*
- * The mobile menu, and the theme switch: the site follows the system's light or dark mode until
+ * The mobile menu, and the theme controls: the site follows the system's light or dark mode until
  * the visitor chooses, and the choice is kept in this browser (the layout's <head> applies it
  * before the first paint). Storage can be refused; the switch then lasts for the page only.
  */
@@ -21,19 +21,26 @@ function syncToggles() {
     document.querySelectorAll('[data-theme-label]').forEach((label) => {
         label.textContent = isDark() ? label.dataset.light : label.dataset.dark;
     });
+    document.querySelectorAll('[data-theme-set]').forEach((button) => {
+        button.setAttribute('aria-pressed', String((button.dataset.themeSet === 'dark') === isDark()));
+    });
 }
 
-document.querySelectorAll('[data-theme-toggle]').forEach((button) => button.addEventListener('click', () => {
-    root.dataset.theme = isDark() ? 'light' : 'dark';
+function setTheme(theme) {
+    root.dataset.theme = theme;
 
     try {
-        localStorage.setItem('theme', root.dataset.theme);
+        localStorage.setItem('theme', theme);
     } catch {
         // Nowhere to keep it: the next page follows the system again.
     }
 
     syncToggles();
-}));
+}
+
+// The text switch in the mobile menu flips the mode; the squares in the header pick one.
+document.querySelectorAll('[data-theme-toggle]').forEach((button) => button.addEventListener('click', () => setTheme(isDark() ? 'light' : 'dark')));
+document.querySelectorAll('[data-theme-set]').forEach((button) => button.addEventListener('click', () => setTheme(button.dataset.themeSet)));
 
 darkQuery.addEventListener('change', syncToggles);
 syncToggles();

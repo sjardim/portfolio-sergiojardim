@@ -41,18 +41,25 @@
                 <x-nav-links :current="$current" wrap="li" class="eyebrow hover:underline" />
             </ul>
             <div class="flex items-center gap-6 xl:gap-8">
-                <x-theme-toggle class="eyebrow-quiet whitespace-nowrap hover:underline" />
                 <x-language-links :page="$page" :languages="$others" class="eyebrow-quiet hover:underline" />
             </div>
         </nav>
 
-        @if ($site?->availability)
-            <p class="eyebrow hidden items-center gap-2.5 bg-yellow whitespace-nowrap text-ink lg:col-span-2 lg:flex lg:px-4 xl:px-6">
-                <span class="size-2.5 bg-ink" aria-hidden="true"></span>@field($site->availability)
-            </p>
-        @else
-            <div class="hidden bg-yellow lg:col-span-2 lg:block" aria-hidden="true"></div>
-        @endif
+        {{-- The yellow availability cell, and the light and dark mode squares stacked beside it. --}}
+        <div class="hidden gap-2 lg:col-span-2 lg:grid lg:grid-cols-[1fr_2.5rem]">
+            @if ($site?->availability)
+                {{-- "Available · Q1" stacks at the dot, one part per line, under a small square. --}}
+                <p class="eyebrow flex flex-col justify-center gap-1.5 bg-yellow whitespace-nowrap text-ink lg:px-3 xl:px-5">
+                    <span class="size-2.5 shrink-0 bg-ink" aria-hidden="true"></span>
+                    @foreach (preg_split('/\s*·\s*/u', (string) $site->availability) as $part)
+                        <span>{{ $part }}</span>
+                    @endforeach
+                </p>
+            @else
+                <div class="bg-yellow" aria-hidden="true"></div>
+            @endif
+            <x-theme-squares />
+        </div>
 
         <button id="menu-btn" type="button" class="col-span-1 flex flex-col items-center justify-center gap-1.5 bg-yellow text-ink lg:hidden" aria-expanded="false" aria-controls="mobile-menu">
             <span class="sr-only">@string('nav.menu', ['en' => 'Menu', 'pt' => 'Menu'])</span>
