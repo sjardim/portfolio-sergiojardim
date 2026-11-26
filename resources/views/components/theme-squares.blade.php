@@ -8,6 +8,6 @@
         <x-lucide-sun class="size-5" aria-hidden="true" />
     </button>
     <button type="button" class="keep-light flex items-center justify-center bg-ink text-white/40 hover:text-white aria-pressed:text-yellow" data-theme-set="dark" aria-pressed="false" aria-label="@string('theme.dark_mode', ['en' => 'Dark mode', 'pt' => 'Modo escuro'], scope: 'site')">
-        <x-lucide-moon class="size-5" aria-hidden="true" />
+        <x-lucide-moon class="size-5 fill-current" aria-hidden="true" />
     </button>
 </div>
