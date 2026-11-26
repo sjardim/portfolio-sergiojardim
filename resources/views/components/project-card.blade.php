@@ -10,8 +10,9 @@
 @endphp
 <article class="relative row-span-2 grid grid-cols-1 grid-rows-subgrid gap-2 {{ $span }}" data-card="{{ $project->id }}">
     @if ($project->card_image)
-        <div class="keep-light overflow-hidden {{ $picture }}">
-            <x-lynx-image :image="$project->card_image" :width="1400" sizes="(min-width: 1024px) 60vw, 100vw" class="size-full object-cover" alt="" />
+        {{-- The picture covers its cell like a background (absolute, object-cover), so the grid alone sizes the cell. --}}
+        <div class="keep-light relative overflow-hidden {{ $picture }}">
+            <x-lynx-image :image="$project->card_image" :width="1400" sizes="(min-width: 1024px) 60vw, 100vw" class="absolute inset-0 size-full object-cover" alt="" />
         </div>
     @else
         <div class="keep-light flex items-end p-6 lg:p-10 {{ $picture }} {{ $placeholders[$project->id % count($placeholders)] }}" aria-hidden="true">
