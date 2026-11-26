@@ -46,19 +46,9 @@
             <x-language-squares :page="$page" />
         </div>
 
-        {{-- The yellow availability cell, and the light and dark mode squares stacked beside it. --}}
+        {{-- A yellow cell, and the light and dark mode squares stacked beside it. --}}
         <div class="hidden gap-2 lg:col-span-2 lg:grid lg:grid-cols-[1fr_2.5rem]">
-            @if ($site?->availability)
-                {{-- "Available · Q1" stacks at the dot, one part per line, under a small square. --}}
-                <p class="eyebrow flex flex-col justify-center gap-1.5 bg-yellow whitespace-nowrap text-ink lg:px-3 xl:px-5">
-                    <span class="size-2.5 shrink-0 bg-ink" aria-hidden="true"></span>
-                    @foreach (preg_split('/\s*·\s*/u', (string) $site->availability) as $part)
-                        <span>{{ $part }}</span>
-                    @endforeach
-                </p>
-            @else
-                <div class="bg-yellow" aria-hidden="true"></div>
-            @endif
+            <div class="bg-yellow" aria-hidden="true"></div>
             <x-theme-squares />
         </div>
 
@@ -72,10 +62,7 @@
         <nav id="mobile-menu" class="col-span-full hidden grid-cols-subgrid gap-2 lg:hidden" aria-label="@string('nav.mobile', ['en' => 'Mobile', 'pt' => 'Telemóvel'])">
             <x-nav-links :current="$current" class="eyebrow col-span-4 bg-canvas px-5 py-4 text-[1.21875rem]!" />
             <x-theme-toggle class="eyebrow-quiet col-span-4 bg-canvas px-5 py-4 text-left" />
-            <x-language-links :page="$page" :languages="$others" @class(['eyebrow-quiet bg-canvas px-5 py-4', 'col-span-2' => (bool) $site?->availability, 'col-span-4' => ! $site?->availability]) />
-            @if ($site?->availability)
-                <p class="eyebrow col-span-2 bg-yellow px-5 py-4 text-ink">@field($site->availability)</p>
-            @endif
+            <x-language-links :page="$page" :languages="$others" class="eyebrow-quiet col-span-4 bg-canvas px-5 py-4" />
         </nav>
     </header>
 
