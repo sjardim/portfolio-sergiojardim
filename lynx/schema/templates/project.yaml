@@ -24,7 +24,7 @@ fields:
     label: Card
     fields:
       - card_image
-      - { name: size, label: 'Width on the work grid', width: 50 }
+      - { name: size, label: { en: 'Width on the work grid', pt: 'Largura na grelha de trabalho' }, width: 50, description: { en: 'Cards fill their rows in order, so a card can shrink or grow to close its row, and changing the order changes the widths. On phones, Medium and Narrow cards pair up two per row in order; one left without a partner takes the whole row.', pt: 'Os cartões enchem as linhas pela ordem, por isso um cartão pode encolher ou crescer para fechar a sua linha, e mudar a ordem muda as larguras. Nos telemóveis, os cartões Médios e Estreitos juntam-se dois a dois pela ordem; um que fique sem par ocupa a linha inteira.' } }
       - { name: year, width: 50 }
       - disciplines
   -
