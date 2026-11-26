@@ -1,0 +1,15 @@
+uuid: abf12a48-04d8-4ac0-b6fa-7a22ded51e98
+name: social_links
+type: repeater
+label: 'Social links'
+translatable: false
+settings:
+  fields:
+    -
+      name: link_label
+      required: true
+    -
+      name: link_url
+      required: true
+  item_label: '{link_label}'
+  add_label: 'Add link'

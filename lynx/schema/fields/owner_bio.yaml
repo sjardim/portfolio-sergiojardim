@@ -1,0 +1,8 @@
+uuid: 08458d2e-567b-404f-9b5a-c21cd6619fc0
+name: owner_bio
+type: text
+label: 'Short bio'
+translatable: true
+settings:
+  max_length: 160
+  description: 'Under the name at the end of each article.'

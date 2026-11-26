@@ -1,0 +1,8 @@
+uuid: a786eed0-9dae-4be4-8739-4077e2313e5d
+name: simple-page
+label: 'Simple page'
+settings: {}
+fields:
+  -
+    name: title
+    required: true

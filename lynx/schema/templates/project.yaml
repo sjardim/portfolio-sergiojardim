@@ -1,0 +1,53 @@
+uuid: 73ab5ce9-8e07-49c8-a484-a202c6021ef0
+name: project
+label:
+  en: Project
+  pt: Projeto
+settings:
+  allow_children: false
+  parent_templates:
+    - projects
+  tabs:
+    -
+      key: facts
+      label: Facts
+fields:
+  -
+    name: title
+    required: true
+  -
+    name: summary
+    required: true
+  - lede
+  -
+    section: card
+    label: Card
+    fields:
+      - card_image
+      - { name: size, label: 'Width on the work grid', width: 50 }
+      - { name: year, width: 50 }
+      - disciplines
+  -
+    name: sections
+    label: 'Case study'
+    allowed_types:
+      - brief
+      - result
+      - gallery
+      - picture
+      - figure
+      - text
+      - quote
+      - related
+  -
+    section: facts
+    label: Facts
+    tab: facts
+    fields:
+      - { name: client, width: 50 }
+      - { name: client_note, width: 50 }
+      - partners
+      - { name: roles, width: 50 }
+      - { name: stack, width: 50 }
+      - project_languages
+      - live_url

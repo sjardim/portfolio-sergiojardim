@@ -1,0 +1,7 @@
+uuid: fdf23802-0472-4193-b0f1-657cc3f44633
+name: reading_time
+type: integer
+label: 'Reading time (minutes)'
+translatable: false
+settings:
+  min: 1

@@ -1,0 +1,6 @@
+uuid: 61fe792b-adb5-4702-b016-f16447bee056
+name: all_projects_link
+type: toggle
+label: 'Link to all projects'
+translatable: false
+settings: {}

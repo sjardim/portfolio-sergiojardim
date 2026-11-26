@@ -1,0 +1,26 @@
+uuid: 93570dc5-50ef-4665-af7d-14d682f36bdd
+name: disciplines
+type: choice
+label: Disciplines
+translatable: false
+settings:
+  options:
+    -
+      value: product
+      label: { en: Product, pt: Produto }
+    -
+      value: code
+      label: { en: Code, pt: Código }
+    -
+      value: saas
+      label: { en: SaaS, pt: SaaS }
+    -
+      value: design
+      label: { en: Design, pt: Design }
+    -
+      value: identity
+      label: { en: Identity, pt: Identidade }
+    -
+      value: i18n
+      label: { en: i18n, pt: i18n }
+  multiple: true

@@ -1,0 +1,17 @@
+uuid: ec701edb-f10a-4acc-8d7d-966d997d6999
+name: caption_side
+type: choice
+label:
+  en: Caption
+  pt: Legenda
+translatable: false
+settings:
+  options:
+    -
+      value: left
+      label: { en: Left, pt: 'À esquerda' }
+    -
+      value: right
+      label: { en: Right, pt: 'À direita' }
+  input: radios
+  default: left

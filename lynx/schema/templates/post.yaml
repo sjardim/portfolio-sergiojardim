@@ -1,0 +1,28 @@
+uuid: 8cff3ac6-6587-4682-8b44-51f2e49c4bfe
+name: post
+label:
+  en: Article
+  pt: Artigo
+settings:
+  allow_children: false
+  parent_templates:
+    - journal
+fields:
+  -
+    name: title
+    required: true
+  -
+    name: summary
+    required: true
+  -
+    name: published_on
+    required: true
+    width: 33
+  -
+    name: issue_number
+    width: 33
+  -
+    name: reading_time
+    width: 33
+  - topics
+  - content

@@ -1,0 +1,6 @@
+uuid: 5c35120e-87f9-45e5-9043-b8ade6c0a58e
+name: link_url
+type: url
+label: 'Link url'
+translatable: false
+settings: {}

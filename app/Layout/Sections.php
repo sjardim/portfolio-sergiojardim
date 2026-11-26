@@ -17,6 +17,9 @@ final class Sections
 {
     public const array ACCENTS = ['red', 'blue', 'yellow'];
 
+    /** Sections that show a number in their label, such as "01 / Work", counted in page order. */
+    public const array NUMBERED = ['work', 'journal', 'contact', 'brief', 'gallery', 'related'];
+
     /**
      * @param  iterable<Item>  $items  the matrix's blocks, such as $page->sections
      * @return list<Section>
@@ -26,7 +29,15 @@ final class Sections
         $groups = self::group($items);
         $accents = self::accents(array_map(fn (array $group): string => self::accentOf($group['block']), $groups));
 
-        return array_map(fn (array $group, string $accent): Section => new Section($group['block'], $group['children'], $accent), $groups, $accents);
+        $number = 0;
+        $sections = [];
+
+        foreach ($groups as $index => $group) {
+            $isNumbered = in_array($group['block']->type(), self::NUMBERED, true);
+            $sections[] = new Section($group['block'], $group['children'], $accents[$index], $isNumbered ? ++$number : null);
+        }
+
+        return $sections;
     }
 
     /**

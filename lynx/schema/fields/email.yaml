@@ -1,0 +1,6 @@
+uuid: a61fa041-5447-43b3-894f-91b10897e4e8
+name: email
+type: email
+label: Email
+translatable: false
+settings: {}

@@ -1,0 +1,7 @@
+uuid: de7ff48c-e493-450a-9699-fd5ebbcaad91
+name: hero_role
+type: text
+label: 'Role line'
+translatable: true
+settings:
+  max_length: 80

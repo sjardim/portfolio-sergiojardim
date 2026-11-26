@@ -1,0 +1,8 @@
+uuid: 4af18bca-539d-40b4-bea3-de161837dec8
+name: section_heading
+type: text
+label: 'Section heading'
+translatable: true
+settings:
+  max_length: 160
+  description: 'Leave empty for the introduction.'

@@ -1,0 +1,8 @@
+uuid: e2da98d8-3559-487b-bdea-f765ab6c5f7f
+name: gallery_credit
+type: text
+label: 'Gallery credit'
+translatable: true
+settings:
+  max_length: 160
+  description: 'Under the heading, such as who took the photos.'

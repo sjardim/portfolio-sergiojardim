@@ -1,0 +1,9 @@
+uuid: 83e808e6-696b-4a57-bc8d-075cffea0c45
+name: related_posts
+type: page
+label: 'Related writing'
+translatable: false
+settings:
+  templates:
+    - post
+  max: 3

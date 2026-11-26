@@ -1,0 +1,8 @@
+uuid: e2aafb74-4ac1-44a4-b1bc-5f75f874ae30
+name: list_size
+type: integer
+label: Show
+translatable: false
+settings:
+  min: 1
+  max: 12

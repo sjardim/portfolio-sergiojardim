@@ -1,0 +1,7 @@
+uuid: a7873e99-4a4f-43d9-a96e-1579372f6502
+name: partner_name
+type: text
+label: 'Partner name'
+translatable: true
+settings:
+  max_length: 120

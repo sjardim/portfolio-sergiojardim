@@ -1,8 +1,4 @@
-<main>
-    {{-- Home (home): written by lynx:make:view, yours to change. --}}
-
-    <h1>@field($page->title)</h1>
-
-    {{-- Each section renders templates/fields/sections/{type}.blade.php, with its indented blocks. --}}
+{{-- Home: the sections an editor arranges (hero, work grid, latest articles, text, quote, contact). --}}
+<x-layouts.site :page="$page">
     <x-sections :page="$page" :items="$page->sections" />
-</main>
+</x-layouts.site>

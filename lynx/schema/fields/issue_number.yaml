@@ -1,0 +1,7 @@
+uuid: 3685d90e-e04c-4036-95de-11cf1a9cf080
+name: issue_number
+type: integer
+label: 'Issue number'
+translatable: false
+settings:
+  min: 1

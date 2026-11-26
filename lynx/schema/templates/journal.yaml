@@ -1,0 +1,15 @@
+uuid: 25e0a2ce-4f8f-45e5-8e85-757c3fb67aff
+name: journal
+label:
+  en: Journal
+  pt: Diário
+settings:
+  singleton: true
+  allow_children: true
+  child_templates:
+    - post
+fields:
+  -
+    name: title
+    required: true
+  - summary

@@ -1,0 +1,14 @@
+uuid: 0e55d9ae-73cc-426b-a192-a8164c051fe3
+name: partners
+type: repeater
+label: Partners
+translatable: false
+settings:
+  fields:
+    -
+      name: partner_name
+      required: true
+    -
+      name: partner_role
+  item_label: '{partner_name} · {partner_role}'
+  add_label: 'Add partner'

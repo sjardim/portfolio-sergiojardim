@@ -1,0 +1,10 @@
+uuid: a872b18a-79f3-4885-ab7e-5ca431235d7b
+code: pt
+name: Português
+label: null
+locale: pt-PT
+fallback: en
+prefix: pt
+active: true
+default: false
+provider_codes: null

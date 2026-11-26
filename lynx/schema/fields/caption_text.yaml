@@ -1,0 +1,6 @@
+uuid: 9a3f10dc-5d5c-4183-8e0d-910c90ade1b5
+name: caption_text
+type: textarea
+label: 'Caption text'
+translatable: true
+settings: {}

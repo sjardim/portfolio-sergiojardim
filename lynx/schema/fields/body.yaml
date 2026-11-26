@@ -1,0 +1,10 @@
+uuid: c50b7e8b-ddb1-4533-aecc-81e4efc05c8b
+name: body
+type: textarea
+label: Body
+translatable: true
+settings:
+  format: html
+  tools:
+    - code
+    - code_block

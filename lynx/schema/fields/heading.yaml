@@ -1,0 +1,7 @@
+uuid: b11f6cbd-32bb-4fd8-a17e-854fe7e90b54
+name: heading
+type: text
+label: Heading
+translatable: true
+settings:
+  max_length: 160

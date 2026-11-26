@@ -1,0 +1,7 @@
+uuid: b595f841-1eb2-4119-bf56-f69e0c7dfbe1
+name: card_image
+type: images
+label: 'Card picture'
+translatable: false
+settings:
+  max_files: 1

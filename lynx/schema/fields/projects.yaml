@@ -1,0 +1,9 @@
+uuid: fc80e978-dbd6-4f51-926a-0847a5ed392d
+name: projects
+type: page
+label: Projects
+translatable: false
+settings:
+  templates:
+    - project
+  max: 8

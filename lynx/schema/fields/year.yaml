@@ -1,0 +1,8 @@
+uuid: 31b93e49-0dbd-4808-bf54-020401b27855
+name: year
+type: integer
+label: Year
+translatable: false
+settings:
+  min: 1990
+  max: 2100

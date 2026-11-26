@@ -1,0 +1,17 @@
+uuid: 416b6578-d7e8-40f6-ae8e-68d7c38b9dab
+name: per_row
+type: choice
+label:
+  en: 'Pictures per row'
+  pt: 'Imagens por linha'
+translatable: false
+settings:
+  options:
+    -
+      value: two
+      label: { en: Two, pt: Duas }
+    -
+      value: three
+      label: { en: Three, pt: Três }
+  input: radios
+  default: three

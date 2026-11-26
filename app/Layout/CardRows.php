@@ -5,20 +5,22 @@ declare(strict_types=1);
 namespace App\Layout;
 
 /**
- * Turns the width an editor chose for each project card (wide, medium or narrow) into column spans
- * that fill every row of the work grid, so the composition holds whatever the editor picks.
+ * Turns the width an editor chose for each card (wide, medium or narrow) into column spans that
+ * fill every row, so a work grid or a gallery holds whatever the editor picks.
  *
  * - From lg up, rows have 12 columns: wide 7, medium 5, narrow 4. A card that doesn't fit what is
  *   left of a row takes the largest width that does; when not even a narrow card fits, the row's
  *   last card grows to fill it.
- * - The "All projects" link closes the last row when 3 or more columns are left, and takes what is
- *   left. Otherwise the last card fills its row and the link gets a row of its own.
+ * - A closing link (such as "All projects") ends the last row when 3 or more columns are left, and
+ *   takes what is left. Otherwise the last card fills its row and the link gets a row of its own.
  * - On mobile, rows have 4 columns: wide cards take all 4, the others 2. A half card with no
  *   partner beside it takes all 4, so no row ends with an empty cell.
+ * - One lead picture per row sets the row's height (DESIGN.md §4): the first card of each lg row
+ *   keeps a proportion and the others stretch to it. On mobile, full rows are 16:9 and halves square.
  *
  * Class names are written out in full, so Tailwind's scanner finds them (DESIGN.md §5, rule 6).
  */
-final class WorkGrid
+final class CardRows
 {
     public const array WIDTHS = ['wide' => 7, 'medium' => 5, 'narrow' => 4];
 
@@ -36,15 +38,24 @@ final class WorkGrid
 
     private const array MOBILE_SPANS = [2 => 'col-span-2', 4 => 'col-span-4'];
 
+    private const array MOBILE_PICTURES = [2 => 'aspect-square', 4 => 'aspect-video'];
+
     /**
      * @param  list<string>  $sizes  each card's width, in order: wide, medium or narrow (anything else reads as medium)
-     * @return array{cards: list<string>, link: string|null} the classes of each card, and of the link when asked for
+     * @return array{cards: list<array{span: string, picture: string}>, link: string|null} each card's classes, and the link's when asked for
      */
     public static function arrange(array $sizes, bool $withLink = false): array
     {
         $desktop = self::desktop($sizes, $withLink);
         $mobile = self::mobile($sizes);
-        $cards = array_map(fn (int $lg, int $small): string => self::MOBILE_SPANS[$small].' '.self::LG_SPANS[$lg], $desktop['cards'], $mobile);
+        $cards = [];
+
+        foreach ($desktop['cards'] as $index => [$lg, $isLead]) {
+            $cards[] = [
+                'span' => self::MOBILE_SPANS[$mobile[$index]].' '.self::LG_SPANS[$lg],
+                'picture' => self::MOBILE_PICTURES[$mobile[$index]].' '.self::leadPicture($lg, $isLead),
+            ];
+        }
 
         return [
             'cards' => $cards,
@@ -52,13 +63,22 @@ final class WorkGrid
         ];
     }
 
+    private static function leadPicture(int $span, bool $isLead): string
+    {
+        return match (true) {
+            ! $isLead => 'lg:aspect-auto',
+            $span >= self::WIDTHS['wide'] => 'lg:aspect-video',
+            default => 'lg:aspect-[4/3]',
+        };
+    }
+
     /**
      * @param  list<string>  $sizes
-     * @return array{cards: list<int>, link: int}
+     * @return array{cards: list<array{int, bool}>, link: int} each card's span and whether it starts its row
      */
     private static function desktop(array $sizes, bool $withLink): array
     {
-        $spans = [];
+        $cards = [];
         $used = 0;
 
         foreach ($sizes as $size) {
@@ -68,25 +88,25 @@ final class WorkGrid
             if ($span > $left && $left >= self::NARROWEST) {
                 $span = max(array_filter(self::WIDTHS, fn (int $width): bool => $width <= $left));
             } elseif ($span > $left) {
-                $spans[array_key_last($spans)] += $left;
+                $cards[array_key_last($cards)][0] += $left;
                 $used = 0;
             }
 
-            $spans[] = $span;
+            $cards[] = [$span, $used === 0];
             $used = ($used + $span) % self::COLUMNS;
         }
 
         $left = $used === 0 ? 0 : self::COLUMNS - $used;
 
         if ($withLink && $left >= self::LINK_MIN) {
-            return ['cards' => $spans, 'link' => $left];
+            return ['cards' => $cards, 'link' => $left];
         }
 
         if ($left > 0) {
-            $spans[array_key_last($spans)] += $left;
+            $cards[array_key_last($cards)][0] += $left;
         }
 
-        return ['cards' => $spans, 'link' => self::COLUMNS];
+        return ['cards' => $cards, 'link' => self::COLUMNS];
     }
 
     /**

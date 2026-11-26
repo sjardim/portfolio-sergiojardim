@@ -1,0 +1,20 @@
+uuid: 125259fa-ae3b-4b88-bdad-334b84a5b67a
+name: size
+type: choice
+label:
+  en: Width
+  pt: Largura
+translatable: false
+settings:
+  options:
+    -
+      value: wide
+      label: { en: Wide, pt: Larga }
+    -
+      value: medium
+      label: { en: Medium, pt: Média }
+    -
+      value: narrow
+      label: { en: Narrow, pt: Estreita }
+  input: radios
+  default: medium

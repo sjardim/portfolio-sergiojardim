@@ -1,0 +1,17 @@
+uuid: 11572ed1-94ed-43f2-96bf-d53644a06fb7
+name: home
+label: Home
+settings: {}
+fields:
+  -
+    name: title
+    required: true
+  -
+    name: sections
+    allowed_types:
+      - hero
+      - work
+      - journal
+      - text
+      - quote
+      - contact

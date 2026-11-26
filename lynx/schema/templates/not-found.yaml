@@ -1,0 +1,8 @@
+uuid: c7c00804-040b-4edc-bb39-0309fd8ad44d
+name: not-found
+label: 'Page not found'
+settings: {}
+fields:
+  -
+    name: title
+    required: true

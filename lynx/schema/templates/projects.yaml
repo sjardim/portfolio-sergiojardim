@@ -1,0 +1,15 @@
+uuid: 70b6cc64-ebf4-4f78-a522-d788d54cb2fb
+name: projects
+label:
+  en: Work
+  pt: Trabalho
+settings:
+  singleton: true
+  allow_children: true
+  child_templates:
+    - project
+fields:
+  -
+    name: title
+    required: true
+  - summary

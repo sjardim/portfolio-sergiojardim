@@ -1,0 +1,9 @@
+uuid: a6a01372-aed5-4737-833f-adb434e186b8
+name: related_projects
+type: page
+label: 'Related projects'
+translatable: false
+settings:
+  templates:
+    - project
+  max: 2

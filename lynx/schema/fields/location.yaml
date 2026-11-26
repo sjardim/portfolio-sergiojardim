@@ -1,0 +1,7 @@
+uuid: 23c83606-e526-4568-9a7c-41e93077cccf
+name: location
+type: text
+label: Location
+translatable: true
+settings:
+  max_length: 80

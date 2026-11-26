@@ -1,0 +1,26 @@
+uuid: c2cca1d9-ebf3-40f7-ac9f-b78b0817686a
+name: topics
+type: choice
+label: Topics
+translatable: false
+settings:
+  options:
+    -
+      value: css
+      label: CSS
+    -
+      value: tailwind
+      label: Tailwind
+    -
+      value: laravel
+      label: Laravel
+    -
+      value: data
+      label: Data
+    -
+      value: design
+      label: Design
+    -
+      value: i18n
+      label: i18n
+  multiple: true

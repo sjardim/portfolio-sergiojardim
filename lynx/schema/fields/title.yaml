@@ -1,0 +1,6 @@
+uuid: 76387c37-403c-4a5c-a0a5-c552b8927bfa
+name: title
+type: text
+label: Title
+translatable: true
+settings: {}

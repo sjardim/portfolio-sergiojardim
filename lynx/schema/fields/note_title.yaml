@@ -1,0 +1,7 @@
+uuid: 6e993c0d-ae3f-4b3e-9532-0d9a7dabf975
+name: note_title
+type: text
+label: 'Note title'
+translatable: true
+settings:
+  max_length: 60

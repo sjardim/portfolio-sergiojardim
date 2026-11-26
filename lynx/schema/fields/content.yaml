@@ -1,0 +1,22 @@
+uuid: 45b07cd7-3bf1-4667-8cb7-b7eb597844a2
+name: content
+type: matrix
+label:
+  en: Content
+  pt: Conteúdo
+translatable: false
+settings:
+  add_label: 'Add block'
+  types:
+    -
+      fields: [{ name: section_heading }, { name: body, required: true }, { name: note_title }, { name: note_text }, { name: accent }]
+      slug: section
+      label: { en: Section, pt: Secção }
+    -
+      fields: [{ name: photo, required: true }, { name: caption_title }, { name: caption_text }, { name: caption_side }]
+      slug: figure
+      label: { en: Figure, pt: Figura }
+    -
+      fields: [{ name: quote, required: true }, { name: accent }]
+      slug: quote
+      label: { en: Quote, pt: Citação }

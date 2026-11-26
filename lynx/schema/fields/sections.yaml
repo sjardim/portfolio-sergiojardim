@@ -1,0 +1,61 @@
+uuid: 6f8ca70f-3e21-42ed-8624-cbbc5ead5c9b
+name: sections
+type: matrix
+label:
+  en: Sections
+  pt: Secções
+translatable: false
+settings:
+  add_label: 'Add section'
+  item_label: '{heading}'
+  collapse: collapsed
+  max_depth: 1
+  types:
+    -
+      fields: [{ name: heading, required: true }, { name: hero_role, width: 50 }, { name: location, width: 50 }, { name: lede }, { name: emphasis, width: 50 }, { name: accent, width: 50 }]
+      slug: hero
+      label: Hero
+    -
+      fields: [{ name: heading }, { name: lede }, { name: projects, required: true }, { name: all_projects_link }]
+      slug: work
+      label: { en: 'Work grid', pt: 'Grelha de trabalho' }
+    -
+      fields: [{ name: heading }, { name: lede }, { name: list_size }]
+      slug: journal
+      label: { en: 'Latest articles', pt: 'Últimos artigos' }
+    -
+      fields: [{ name: heading, required: true }, { name: accent }]
+      slug: contact
+      label: { en: Contact, pt: Contacto }
+    -
+      fields: [{ name: heading, required: true }, { name: body }]
+      slug: brief
+      label: { en: Brief, pt: Desafio }
+    -
+      fields: [{ name: result_value, required: true, width: 33 }, { name: result_label, required: true, width: 67 }]
+      slug: result
+      label: { en: Result, pt: Resultado }
+    -
+      fields: [{ name: heading }, { name: gallery_credit }]
+      slug: gallery
+      label: { en: Gallery, pt: Galeria }
+    -
+      fields: [{ name: photo, required: true }, { name: caption_title }, { name: caption_text }, { name: caption_meta }, { name: size, description: 'Pictures fill their rows in order; the first of each row sets its height.' }]
+      slug: picture
+      label: { en: Picture, pt: Imagem }
+    -
+      fields: [{ name: photo, required: true }, { name: caption_title }, { name: caption_text }, { name: caption_side, width: 50 }, { name: size, width: 50 }]
+      slug: figure
+      label: { en: Figure, pt: Figura }
+    -
+      fields: [{ name: heading }, { name: body, required: true }, { name: note_title }, { name: note_text }, { name: accent }]
+      slug: text
+      label: { en: 'Text and note', pt: 'Texto e nota' }
+    -
+      fields: [{ name: quote, required: true }, { name: accent }]
+      slug: quote
+      label: { en: Quote, pt: Citação }
+    -
+      fields: [{ name: related_projects }, { name: related_posts }]
+      slug: related
+      label: { en: Related, pt: Relacionados }

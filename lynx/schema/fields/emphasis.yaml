@@ -1,0 +1,17 @@
+uuid: 8c266337-afa7-4a55-8e63-8964e1181001
+name: emphasis
+type: choice
+label:
+  en: 'Heading size'
+  pt: 'Tamanho do título'
+translatable: false
+settings:
+  options:
+    -
+      value: normal
+      label: { en: Normal, pt: Normal }
+    -
+      value: display
+      label: { en: Display, pt: Destaque }
+  input: radios
+  default: normal

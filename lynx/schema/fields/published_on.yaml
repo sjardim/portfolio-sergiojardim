@@ -1,0 +1,6 @@
+uuid: da28bbf6-2d18-4e51-bfde-7bd9118fc85d
+name: published_on
+type: date
+label: 'Published on'
+translatable: false
+settings: {}

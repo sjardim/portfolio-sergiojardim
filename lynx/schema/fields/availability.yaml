@@ -1,0 +1,8 @@
+uuid: ec01c2a9-d905-485d-8424-0e7b4d9b8455
+name: availability
+type: text
+label: Availability
+translatable: true
+settings:
+  max_length: 60
+  description: 'Shown in the header, such as Available · Q1. Empty hides it.'

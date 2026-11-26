@@ -6,8 +6,8 @@
 # Pages are built from sections: each block type of a matrix is one composition the designer
 # built and tested at every width, and its view owns its grid code. Editors choose, order and
 # fill sections, and adjust them only through closed choices (accent, width, heading size,
-# caption side, pictures per row). Views map each choice to full class names, and code such as
-# App\Layout\WorkGrid turns the choices into a valid composition, so editors never set spans,
+# caption side). Views map each choice to full class names, and code such as
+# App\Layout\CardRows turns the choices into a valid composition, so editors never set spans,
 # row spans or colours themselves (DESIGN.md §4).
 #
 # Wording that belongs to the design ("01 / Work", "Contents", "Next article") stays out of the
@@ -62,14 +62,6 @@ fields:
     options:
       Left: { pt: À esquerda }
       Right: { pt: À direita }
-  per_row:
-    type: choice
-    input: radios
-    default: three
-    label: { en: Pictures per row, pt: Imagens por linha }
-    options:
-      Two: { pt: Duas }
-      Three: { pt: Três }
 
   # Section content.
   hero_role: text:80 label:"Role line"
@@ -116,7 +108,7 @@ fields:
         fields: [heading, lede, projects*, all_projects_link]
       - slug: journal
         label: { en: Latest articles, pt: Últimos artigos }
-        fields: [heading, list_size]
+        fields: [heading, lede, list_size]
       - slug: contact
         label: { en: Contact, pt: Contacto }
         fields: [heading*, accent]
@@ -128,10 +120,10 @@ fields:
         fields: [{ name: result_value, required: true, width: 33 }, { name: result_label, required: true, width: 67 }]
       - slug: gallery
         label: { en: Gallery, pt: Galeria }
-        fields: [heading, gallery_credit, per_row]
+        fields: [heading, gallery_credit]
       - slug: picture
         label: { en: Picture, pt: Imagem }
-        fields: [photo*, caption_title, caption_text, caption_meta]
+        fields: [photo*, caption_title, caption_text, caption_meta, { name: size, description: Pictures fill their rows in order; the first of each row sets its height. }]
       - slug: figure
         label: { en: Figure, pt: Figura }
         fields: [photo*, caption_title, caption_text, { name: caption_side, width: 50 }, { name: size, width: 50 }]
@@ -205,6 +197,7 @@ fields:
     item_label: "{link_label}"
     add_label: Add link
   footer_text: text:160
+  availability: text:60 description:"Shown in the header, such as Available · Q1. Empty hides it."
 
 templates:
   home:
@@ -275,6 +268,7 @@ templates:
       - email
       - social_links
       - footer_text
+      - availability
 
 pages:
   /work: { template: projects, title: Work, summary: "Products, platforms and identities, designed and built end to end." }
@@ -344,3 +338,4 @@ pages:
     owner_bio: Designer and Laravel developer, Portugal.
     email: hello@sergiojardim.pt
     footer_text: Built with Laravel and Tailwind CSS grid and subgrid
+    availability: Available · Q1

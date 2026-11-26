@@ -1,0 +1,8 @@
+uuid: b587b74f-f3fb-44be-b114-9383b153ce41
+name: caption_meta
+type: text
+label: 'Caption meta'
+translatable: true
+settings:
+  max_length: 120
+  description: 'Place, lens or settings.'

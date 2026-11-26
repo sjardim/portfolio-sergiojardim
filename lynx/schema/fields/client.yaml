@@ -1,0 +1,7 @@
+uuid: 3cf1d902-5926-412b-87dc-e16ecb5911e4
+name: client
+type: text
+label: Client
+translatable: true
+settings:
+  max_length: 120

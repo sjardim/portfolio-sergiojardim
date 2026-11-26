@@ -1,0 +1,7 @@
+uuid: e54b9c1e-e902-4d44-a680-f8c90d9ffb83
+name: client_note
+type: text
+label: 'About the client'
+translatable: true
+settings:
+  max_length: 120

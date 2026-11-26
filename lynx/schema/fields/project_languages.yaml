@@ -1,0 +1,23 @@
+uuid: ae9b6864-634d-4ac6-b4ba-eb997a73a931
+name: project_languages
+type: choice
+label: Languages
+translatable: false
+settings:
+  options:
+    -
+      value: pt
+      label: PT
+    -
+      value: en
+      label: EN
+    -
+      value: fr
+      label: FR
+    -
+      value: es
+      label: ES
+    -
+      value: de
+      label: DE
+  multiple: true

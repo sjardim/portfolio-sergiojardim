@@ -1,0 +1,22 @@
+uuid: 1b0e29ec-f281-44e8-8201-a81d8d465e10
+name: accent
+type: choice
+label: Accent
+translatable: false
+settings:
+  options:
+    -
+      value: none
+      label: { en: None, pt: Nenhuma }
+    -
+      value: red
+      label: { en: Red, pt: Vermelho }
+    -
+      value: blue
+      label: { en: Blue, pt: Azul }
+    -
+      value: yellow
+      label: { en: Yellow, pt: Amarelo }
+  input: radios
+  default: none
+  description: "The colour of the section's accent cell. Two sections in a row never share one."

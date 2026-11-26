@@ -8,10 +8,10 @@ export default defineConfig({
         laravel({
             input: ['resources/css/app.css', 'resources/js/app.js'],
             refresh: true,
+            // Downloaded at build time and served from this site: no request to a font host.
             fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
-                }),
+                bunny('Archivo', { weights: [400, 500, 700, 900] }),
+                bunny('IBM Plex Mono', { weights: [400, 500] }),
             ],
         }),
         tailwindcss(),

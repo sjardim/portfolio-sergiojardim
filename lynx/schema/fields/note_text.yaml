@@ -1,0 +1,6 @@
+uuid: 51bcfbb8-4eb6-4cd5-b996-8f281e953add
+name: note_text
+type: textarea
+label: 'Note text'
+translatable: true
+settings: {}

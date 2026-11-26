@@ -1,0 +1,6 @@
+uuid: 078945d0-f8cf-48f4-8a33-4d0cd20571ba
+name: summary
+type: textarea
+label: Summary
+translatable: true
+settings: {}

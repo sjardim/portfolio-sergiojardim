@@ -1,0 +1,7 @@
+uuid: f1757cb3-d5b1-4b91-bbfd-bf3ff278e4cf
+name: result_value
+type: text
+label: Value
+translatable: false
+settings:
+  max_length: 20

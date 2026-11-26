@@ -1,0 +1,7 @@
+uuid: 2710f41f-0076-4c9c-953e-3acaf943d5df
+name: stack
+type: textarea
+label: Stack
+translatable: false
+settings:
+  description: 'One per line.'

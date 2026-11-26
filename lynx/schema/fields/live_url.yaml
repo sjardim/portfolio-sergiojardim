@@ -1,0 +1,6 @@
+uuid: da2b3963-46f5-4105-9a14-565695329acc
+name: live_url
+type: url
+label: 'Live site'
+translatable: false
+settings: {}

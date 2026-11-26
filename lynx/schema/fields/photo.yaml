@@ -1,0 +1,7 @@
+uuid: 18c0878b-d61c-4964-9966-ba0342c65a18
+name: photo
+type: images
+label: Photo
+translatable: false
+settings:
+  max_files: 1

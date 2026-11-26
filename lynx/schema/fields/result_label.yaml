@@ -1,0 +1,7 @@
+uuid: 3bc5796e-1d09-46de-af75-c8e7bfe4e054
+name: result_label
+type: text
+label: Label
+translatable: true
+settings:
+  max_length: 60

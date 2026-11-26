@@ -1,0 +1,7 @@
+uuid: 6213f285-cc67-4316-8c30-f827d51c4fe8
+name: link_label
+type: text
+label: 'Link label'
+translatable: true
+settings:
+  max_length: 60

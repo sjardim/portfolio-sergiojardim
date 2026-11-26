@@ -1,0 +1,6 @@
+uuid: a582ea70-5663-4b9e-9e62-235f76074c34
+name: quote
+type: textarea
+label: Quote
+translatable: true
+settings: {}

@@ -1,0 +1,7 @@
+uuid: 2920b0a7-b18c-42ab-8638-ce3e219d2b50
+name: roles
+type: textarea
+label: 'My role'
+translatable: true
+settings:
+  description: 'One per line.'

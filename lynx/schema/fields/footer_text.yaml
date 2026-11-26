@@ -1,0 +1,7 @@
+uuid: 41cd35a5-95a0-4aac-a205-6d84b41cc61a
+name: footer_text
+type: text
+label: 'Footer text'
+translatable: true
+settings:
+  max_length: 160

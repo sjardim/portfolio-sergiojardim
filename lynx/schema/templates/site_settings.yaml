@@ -1,0 +1,22 @@
+uuid: d1049c6b-4bbd-4f88-ba90-ffe83f151732
+name: site_settings
+label:
+  en: 'Site settings'
+  pt: 'Definições do site'
+settings:
+  has_url: false
+  singleton: true
+fields:
+  -
+    name: title
+    required: true
+  -
+    name: owner_name
+    width: 50
+  -
+    name: owner_bio
+    width: 50
+  - email
+  - social_links
+  - footer_text
+  - availability

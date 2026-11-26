@@ -1,0 +1,7 @@
+uuid: 370c704b-7791-47f6-8b8a-f048d27be4e7
+name: caption_title
+type: text
+label: 'Caption title'
+translatable: true
+settings:
+  max_length: 160

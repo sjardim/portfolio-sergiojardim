@@ -1,0 +1,7 @@
+uuid: 7b79d118-e746-4716-9d3c-ec8405621e3e
+name: owner_name
+type: text
+label: Name
+translatable: false
+settings:
+  max_length: 120

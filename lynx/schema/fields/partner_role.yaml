@@ -1,0 +1,7 @@
+uuid: b7af679d-739d-41f7-ae51-62a84fd448e0
+name: partner_role
+type: text
+label: 'Partner role'
+translatable: true
+settings:
+  max_length: 120
