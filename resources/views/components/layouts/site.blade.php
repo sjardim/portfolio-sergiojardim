@@ -60,7 +60,7 @@
         </button>
 
         <nav id="mobile-menu" class="col-span-full hidden grid-cols-subgrid gap-2 lg:hidden" aria-label="@string('nav.mobile', ['en' => 'Mobile', 'pt' => 'Telemóvel'])">
-            <x-nav-links :current="$current" class="eyebrow col-span-4 bg-canvas px-5 py-4 text-[1.21875rem]!" />
+            <x-nav-links :current="$current" class="eyebrow col-span-4 bg-canvas px-5 py-4 text-base" />
             <x-theme-toggle class="eyebrow-quiet col-span-4 bg-canvas px-5 py-4 text-left" />
             <x-language-links :page="$page" :languages="$others" class="eyebrow-quiet col-span-4 bg-canvas px-5 py-4" />
         </nav>
