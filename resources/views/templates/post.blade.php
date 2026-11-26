@@ -22,7 +22,8 @@
     $topics = collect([...($page->topics ?? [])])->map(fn ($topic) => $topic->label())->implode(' · ');
 @endphp
 <x-layouts.site :page="$page" current="journal">
-    <article class="col-span-full grid grid-cols-subgrid gap-2">
+    {{-- The first row (the title header) takes what a short page leaves; see the layout. --}}
+    <article class="col-span-full grid grid-cols-subgrid grid-rows-[1fr] gap-2">
         <header class="col-span-full grid grid-cols-subgrid gap-2 lg:grid-rows-[1fr_auto]">
             <div class="col-span-4 flex flex-col justify-end gap-6 bg-canvas px-5 py-8 lg:col-start-4 lg:col-end-13 lg:row-start-1 lg:row-end-3 lg:aspect-[2/1] lg:gap-7 lg:p-12">
                 <a href="{{ \App\Support\Site::journal()?->url }}" class="eyebrow mb-4 hover:underline lg:hidden">@string('post.back', ['en' => '← Journal', 'pt' => '← Diário'], scope: 'site')</a>

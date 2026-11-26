@@ -11,7 +11,8 @@
     $next = $next?->id === $page->id ? null : $next;
 @endphp
 <x-layouts.site :page="$page" current="work">
-    <article class="col-span-full grid grid-cols-subgrid gap-2">
+    {{-- The first row (the title header) takes what a short page leaves; see the layout. --}}
+    <article class="col-span-full grid grid-cols-subgrid grid-rows-[1fr] gap-2">
         <header class="col-span-full grid grid-cols-subgrid gap-2">
             <div class="col-span-4 flex flex-col justify-between gap-12 bg-canvas px-5 pt-6 pb-8 lg:col-span-9 lg:aspect-[16/9] lg:px-12 lg:pt-10 lg:pb-12">
                 <div class="flex justify-between">

@@ -24,18 +24,19 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="p-2" id="top">
-{{-- At least the window's height (less the body's 0.5rem padding top and bottom): the header row takes what
-     a short page leaves, with its content at the top, so the dark body never shows below the footer. --}}
-<div class="grid min-h-[calc(100dvh-1rem)] grid-cols-4 grid-rows-[1fr_auto_auto] gap-2 lg:grid-cols-12">
+{{-- At least the window's height (less the body's 0.5rem padding top and bottom). On a short page <main>
+     takes what is left, and its first row (the page's title section) grows, so the dark body never
+     shows below the footer. --}}
+<div class="grid min-h-[calc(100dvh-1rem)] grid-cols-4 grid-rows-[auto_1fr_auto] gap-2 lg:grid-cols-12">
     <header class="col-span-full grid grid-cols-subgrid gap-2">
-        <a href="{{ \App\Support\Site::home()?->url }}" class="col-span-3 flex items-start gap-3 bg-canvas px-4 py-4 lg:gap-3 lg:px-5 lg:py-7 xl:gap-3.5 xl:px-8">
+        <a href="{{ \App\Support\Site::home()?->url }}" class="col-span-3 flex items-center gap-3 bg-canvas px-4 py-4 lg:gap-3 lg:px-5 lg:py-7 xl:gap-3.5 xl:px-8">
             <span class="keep-light grid size-7 shrink-0 grid-cols-[13px_1fr] grid-rows-2 gap-[3px] bg-ink p-[3px]" aria-hidden="true">
                 <span class="row-span-2 bg-red"></span><span class="bg-canvas"></span><span class="bg-blue"></span>
             </span>
             <span class="text-[1.1875rem] font-black whitespace-nowrap xl:text-[1.375rem]">{{ $owner }}</span>
         </a>
 
-        <nav class="hidden items-start justify-between bg-canvas lg:col-span-7 lg:flex lg:px-6 lg:py-[1.8125rem] xl:px-8" aria-label="@string('nav.primary', ['en' => 'Primary', 'pt' => 'Principal'])">
+        <nav class="hidden items-center justify-between bg-canvas lg:col-span-7 lg:flex lg:px-6 xl:px-8" aria-label="@string('nav.primary', ['en' => 'Primary', 'pt' => 'Principal'])">
             <ul class="flex items-center lg:gap-6 xl:gap-10">
                 <x-nav-links :current="$current" wrap="li" class="eyebrow hover:underline" />
             </ul>
@@ -46,14 +47,14 @@
         </nav>
 
         @if ($site?->availability)
-            <p class="eyebrow hidden items-start gap-2.5 bg-yellow whitespace-nowrap text-ink lg:col-span-2 lg:flex lg:px-4 lg:py-[1.8125rem] xl:px-6">
+            <p class="eyebrow hidden items-center gap-2.5 bg-yellow whitespace-nowrap text-ink lg:col-span-2 lg:flex lg:px-4 xl:px-6">
                 <span class="size-2.5 bg-ink" aria-hidden="true"></span>@field($site->availability)
             </p>
         @else
             <div class="hidden bg-yellow lg:col-span-2 lg:block" aria-hidden="true"></div>
         @endif
 
-        <button id="menu-btn" type="button" class="col-span-1 flex flex-col items-center justify-start gap-1.5 bg-yellow pt-[1.375rem] text-ink lg:hidden" aria-expanded="false" aria-controls="mobile-menu">
+        <button id="menu-btn" type="button" class="col-span-1 flex flex-col items-center justify-center gap-1.5 bg-yellow text-ink lg:hidden" aria-expanded="false" aria-controls="mobile-menu">
             <span class="sr-only">@string('nav.menu', ['en' => 'Menu', 'pt' => 'Menu'])</span>
             <span class="h-1 w-7 bg-ink" aria-hidden="true"></span>
             <span class="h-1 w-7 bg-ink" aria-hidden="true"></span>
@@ -70,7 +71,7 @@
         </nav>
     </header>
 
-    <main class="col-span-full grid grid-cols-subgrid gap-2">
+    <main class="col-span-full grid grid-cols-subgrid grid-rows-[1fr] gap-2">
         {{ $slot }}
     </main>
 
