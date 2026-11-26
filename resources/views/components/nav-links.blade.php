@@ -17,7 +17,7 @@
     <a {{ $attributes }} href="{{ $url }}" @if ($key === $current) aria-current="page" @endif>
         @switch($key)
             @case('work') @string('nav.work', ['en' => 'Work', 'pt' => 'Trabalho'], scope: 'site') @break
-            @case('journal') @string('nav.journal', ['en' => 'Journal', 'pt' => 'Diário'], scope: 'site') @break
+            @case('journal') @string('nav.journal', ['en' => 'Journal', 'pt' => 'Artigos'], scope: 'site') @break
             @case('about') @string('nav.about', ['en' => 'About', 'pt' => 'Sobre'], scope: 'site') @break
             @default @string('nav.contact', ['en' => 'Contact', 'pt' => 'Contacto'], scope: 'site')
         @endswitch

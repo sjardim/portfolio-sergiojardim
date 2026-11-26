@@ -12,9 +12,9 @@
 <div {{ $attributes->class("grid gap-2 {$rows}") }}>
     @foreach ($languages as $language)
         @if ($language->code === $current)
-            <span class="eyebrow flex items-center justify-center bg-canvas font-semibold text-red-fg" aria-current="true" lang="{{ $language->code }}">{{ strtoupper($language->code) }}</span>
+            <span class="eyebrow flex items-center justify-center bg-ink font-semibold text-white dark:text-gray-400" aria-current="true" lang="{{ $language->code }}">{{ strtoupper($language->code) }}</span>
         @else
-            <a href="{{ $page->localUrl($language) }}" hreflang="{{ $language->code }}" lang="{{ $language->code }}" class="eyebrow-quiet flex items-center justify-center bg-canvas font-semibold hover:text-fg hover:underline">{{ strtoupper($language->code) }}</a>
+            <a href="{{ $page->localUrl($language) }}" hreflang="{{ $language->code }}" lang="{{ $language->code }}" class="eyebrow-quiet flex items-center justify-center bg-canvas dark:text-white font-semibold hover:text-fg hover:underline">{{ strtoupper($language->code) }}</a>
         @endif
     @endforeach
 </div>

@@ -40,7 +40,7 @@
         <div class="hidden gap-2 lg:col-span-7 lg:grid lg:grid-cols-[1fr_2.5rem]">
             <nav class="flex items-center bg-canvas lg:px-6 xl:px-8" aria-label="@string('nav.primary', ['en' => 'Primary', 'pt' => 'Principal'])">
                 <ul class="flex items-center lg:gap-6 xl:gap-10">
-                    <x-nav-links :current="$current" wrap="li" class="eyebrow text-[1.21875rem]! hover:underline" />
+                    <x-nav-links :current="$current" wrap="li" class="eyebrow text-base hover:underline" />
                 </ul>
             </nav>
             <x-language-squares :page="$page" />
