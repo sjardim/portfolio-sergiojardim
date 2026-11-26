@@ -36,14 +36,15 @@
             <span class="text-[1.1875rem] font-black whitespace-nowrap xl:text-[1.375rem]">{{ $owner }}</span>
         </a>
 
-        <nav class="hidden items-center justify-between bg-canvas lg:col-span-7 lg:flex lg:px-6 xl:px-8" aria-label="@string('nav.primary', ['en' => 'Primary', 'pt' => 'Principal'])">
-            <ul class="flex items-center lg:gap-6 xl:gap-10">
-                <x-nav-links :current="$current" wrap="li" class="eyebrow hover:underline" />
-            </ul>
-            <div class="flex items-center gap-6 xl:gap-8">
-                <x-language-links :page="$page" :languages="$others" class="eyebrow-quiet hover:underline" />
-            </div>
-        </nav>
+        {{-- The menu, and the language squares stacked beside it. --}}
+        <div class="hidden gap-2 lg:col-span-7 lg:grid lg:grid-cols-[1fr_2.5rem]">
+            <nav class="flex items-center bg-canvas lg:px-6 xl:px-8" aria-label="@string('nav.primary', ['en' => 'Primary', 'pt' => 'Principal'])">
+                <ul class="flex items-center lg:gap-6 xl:gap-10">
+                    <x-nav-links :current="$current" wrap="li" class="eyebrow hover:underline" />
+                </ul>
+            </nav>
+            <x-language-squares :page="$page" />
+        </div>
 
         {{-- The yellow availability cell, and the light and dark mode squares stacked beside it. --}}
         <div class="hidden gap-2 lg:col-span-2 lg:grid lg:grid-cols-[1fr_2.5rem]">
