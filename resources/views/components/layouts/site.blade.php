@@ -24,7 +24,9 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="p-2" id="top">
-<div class="grid grid-cols-4 gap-2 lg:grid-cols-12">
+{{-- At least the window's height (less the body's 0.5rem padding top and bottom): the footer row takes what
+     a short page leaves, so the dark body never shows below it. --}}
+<div class="grid min-h-[calc(100dvh-1rem)] grid-cols-4 grid-rows-[auto_auto_1fr] gap-2 lg:grid-cols-12">
     <header class="col-span-full grid grid-cols-subgrid gap-2">
         <a href="{{ \App\Support\Site::home()?->url }}" class="col-span-3 flex items-center gap-3 bg-canvas px-4 py-4 lg:gap-3 lg:px-5 lg:py-7 xl:gap-3.5 xl:px-8">
             <span class="keep-light grid size-7 shrink-0 grid-cols-[13px_1fr] grid-rows-2 gap-[3px] bg-ink p-[3px]" aria-hidden="true">
@@ -74,8 +76,8 @@
 
     <footer class="col-span-full grid grid-cols-subgrid gap-2">
         <div class="col-span-1 bg-yellow text-ink lg:hidden" aria-hidden="true"></div>
-        <p class="eyebrow-quiet col-span-3 flex items-center bg-canvas px-5 py-4 lg:col-span-4 lg:px-8 lg:py-5">© {{ now()->year }} {{ $owner }}</p>
-        <div class="hidden items-center justify-between bg-canvas px-12 lg:col-span-8 lg:flex">
+        <p class="eyebrow-quiet col-span-3 flex items-end bg-canvas px-5 py-4 lg:col-span-4 lg:px-8 lg:py-5">© {{ now()->year }} {{ $owner }}</p>
+        <div class="hidden items-end justify-between bg-canvas px-12 py-5 lg:col-span-8 lg:flex">
             <p class="eyebrow-quiet">
                 @if ($site?->footer_text)
                     @field($site->footer_text)
