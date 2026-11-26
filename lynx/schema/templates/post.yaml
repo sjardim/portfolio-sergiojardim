@@ -24,6 +24,5 @@ fields:
   -
     name: reading_time
     width: 33
-  - topics
   - tags
   - content

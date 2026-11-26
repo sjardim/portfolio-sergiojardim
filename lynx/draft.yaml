@@ -183,7 +183,6 @@ fields:
   published_on: date
   issue_number: integer min:1 label:"Issue number"
   reading_time: integer min:1 label:"Reading time (minutes)"
-  topics: choice:CSS,Tailwind,Laravel,Data,Design,i18n multiple
 
   # Categories (projects only) and tags (projects and articles): pages of their own, so each has
   # an address that lists what carries it.
@@ -273,7 +272,6 @@ templates:
       - { name: published_on, required: true, width: 33 }
       - { name: issue_number, width: 33 }
       - { name: reading_time, width: 33 }
-      - topics
       - tags
       - content
 
@@ -367,7 +365,6 @@ pages:
     published_on: 2026-11-18
     issue_number: 31
     reading_time: 7
-    topics: [css, tailwind]
   /journal/modelling-content-like-processwire:
     template: post
     title: Modelling content like ProcessWire, in Laravel
@@ -375,7 +372,6 @@ pages:
     published_on: 2026-11-02
     issue_number: 30
     reading_time: 12
-    topics: [laravel, data]
   /journal/designing-a-trilingual-site:
     template: post
     title: Designing a trilingual site for people, not translators
@@ -383,7 +379,6 @@ pages:
     published_on: 2026-10-14
     issue_number: 29
     reading_time: 5
-    topics: [design, i18n]
   /site-settings:
     template: site_settings
     title: Site settings
