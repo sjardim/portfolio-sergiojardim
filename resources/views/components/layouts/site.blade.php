@@ -40,7 +40,7 @@
         <div class="hidden gap-2 lg:col-span-7 lg:grid lg:grid-cols-[1fr_2.5rem]">
             <nav class="flex items-center bg-canvas lg:px-6 xl:px-8" aria-label="@string('nav.primary', ['en' => 'Primary', 'pt' => 'Principal'])">
                 <ul class="flex items-center lg:gap-6 xl:gap-10">
-                    <x-nav-links :current="$current" wrap="li" class="eyebrow hover:underline" />
+                    <x-nav-links :current="$current" wrap="li" class="eyebrow text-[1.21875rem]! hover:underline" />
                 </ul>
             </nav>
             <x-language-squares :page="$page" />
@@ -70,7 +70,7 @@
         </button>
 
         <nav id="mobile-menu" class="col-span-full hidden grid-cols-subgrid gap-2 lg:hidden" aria-label="@string('nav.mobile', ['en' => 'Mobile', 'pt' => 'Telemóvel'])">
-            <x-nav-links :current="$current" class="eyebrow col-span-4 bg-canvas px-5 py-4" />
+            <x-nav-links :current="$current" class="eyebrow col-span-4 bg-canvas px-5 py-4 text-[1.21875rem]!" />
             <x-theme-toggle class="eyebrow-quiet col-span-4 bg-canvas px-5 py-4 text-left" />
             <x-language-links :page="$page" :languages="$others" @class(['eyebrow-quiet bg-canvas px-5 py-4', 'col-span-2' => (bool) $site?->availability, 'col-span-4' => ! $site?->availability]) />
             @if ($site?->availability)
